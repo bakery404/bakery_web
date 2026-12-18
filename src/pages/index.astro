@@ -1,16 +1,159 @@
 ---
+const experiments = [
+  { id: 'EXP-001', name: 'Čokoládovo-borůvkový', detail: 'Proteinový experiment · skutečné výsledky verzí 1.0–4.0', status: 'Testováno', tone: 'blueberry' },
+  { id: 'EXP-002', name: 'Honey Lemon', detail: 'Citronová řada · pokračující vývoj', status: 'Testováno', tone: 'lemon' },
+  { id: 'EXP-003', name: 'Jahodovo-vanilkový', detail: 'První testovaná verze', status: 'Testováno', tone: 'strawberry' },
+  { id: 'EXP-004', name: 'Banánovo-arašídový', detail: 'Vývoj receptury · dvě testované verze', status: 'Testováno', tone: 'peanut' },
+  { id: 'EXP-005', name: 'Pomerančovo-mandarinkový', detail: 'Krupicový experiment · koncept a vývoj', status: 'Ve vývoji', tone: 'orange' },
+];
+const sections = [
+  { num: '01', name: 'Laboratoř', description: 'Skutečné receptury, protokoly a výsledky jednotlivých testů.', href: '#laborator' },
+  { num: '02', name: '404 TIMES', description: 'Zprávy, rozhovory, recenze, reportáže i příležitostné historické objevy.', href: '#times' },
+  { num: '03', name: 'Merch', description: 'Firemní předměty. Katalog existuje; objednávkový systém zatím ne.', href: '#merch' },
+];
 ---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#20130f" />
+    <meta name="description" content="Pekárna 404 — experimentální pekařská laboratoř. Recepty, skutečné experimenty a zpravodaj 404 TIMES." />
+    <title>Pekárna 404 — Experimentální pekařská laboratoř</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell nav-inner">
+        <a class="brand" href="#uvod" aria-label="Pekárna 404 — úvodní stránka">
+          <span class="brand-mark" aria-hidden="true">⚙</span>
+          <span>PEKÁRNA <strong>404</strong></span>
+        </a>
+        <nav aria-label="Hlavní navigace">
+          <a href="#uvod">Domů</a>
+          <a href="#laborator">Laboratoř</a>
+          <a href="#experimenty">Experimenty</a>
+          <a href="#times">404 TIMES</a>
+          <a href="#merch">Merch</a>
+          <a href="#onas">O nás</a>
+        </nav>
+        <span class="build-status">BUILD: EXPERIMENTAL <span aria-hidden="true">●</span></span>
+      </div>
+    </header>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+    <main>
+      <section id="uvod" class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Výzkumný ústav / experimentální provoz</p>
+          <h1>Experimentální <em>pekařská</em> laboratoř<span class="period">.</span></h1>
+          <p class="hero-intro">Vyvíjíme koláče metodou pokusů, dokumentace a dalších pokusů. Každá verze má svůj příběh. Ne každý příběh má úspěšný konec.</p>
+          <div class="buttons">
+            <a class="button button-primary" href="#experimenty">Prozkoumat experimenty <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#times">404 TIMES <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="microcopy">EVERY BUG IS EDIBLE. USUALLY. <span aria-hidden="true">✦</span> STABLE RELEASE NOT FOUND.</p>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Dekorativní prostor pro budoucí autentickou fotografii laboratorního koláče">
+          <div class="hero-visual-inner">
+            <span class="hero-gear" aria-hidden="true">⚙</span>
+            <span class="visual-label">LAB / 404</span>
+            <div class="hero-placeholder">Zde bude skutečná fotografie<br />z naší laboratoře</div>
+            <span class="hero-visual-foot">EXPERIMENTS IN PROGRESS — 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="laborator" class="shell" aria-labelledby="sections-heading">
+        <div class="section-title"><p class="eyebrow">Prozkoumejte provoz</p><h2 id="sections-heading">Oddělení Pekárny 404</h2></div>
+        <div class="section-cards">
+          {sections.map((s) => <a class="section-card" href={s.href}>
+            <span class="card-number">{s.num} / DIVISION</span>
+            <h3>{s.name} <span aria-hidden="true">↗</span></h3>
+            <p>{s.description}</p>
+          </a>)}
+        </div>
+      </section>
+
+      <section id="experimenty" class="shell content-section" aria-labelledby="experiments-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">Research & development</p><h2 id="experiments-heading">Aktuální experimenty</h2></div>
+          <a class="text-link" href="https://github.com/bakery404/bakery_lab" target="_blank" rel="noopener noreferrer">Laboratorní dokumentace ↗</a>
+        </div>
+        <div class="experiments">
+          {experiments.map((exp) => <article class="experiment">
+            <div class={`experiment-art ${exp.tone}`} aria-label="Zástupná grafika, fotografie experimentu bude doplněna">
+              <span class="experiment-id">{exp.id}</span>
+              <span class="art-center" aria-hidden="true">⚗</span>
+              <span class="art-note">FOTO PŘIPRAVUJEME</span>
+            </div>
+            <div class="experiment-info">
+              <p class="experiment-status">{exp.status}</p>
+              <h3>{exp.name}</h3>
+              <p>{exp.detail}</p>
+            </div>
+          </article>)}
+        </div>
+        <p class="under-note">Fotografie a detaily experimentů budou postupně doplněny z reálných laboratorních záznamů. Zástupná grafika neznázorňuje hotové koláče.</p>
+      </section>
+
+      <section class="news-wrap" id="times" aria-labelledby="times-heading">
+        <div class="shell content-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">Firemní zpravodajství</p><h2 id="times-heading">404 TIMES</h2></div>
+            <span class="issue-label">VYDÁNÍ 000 / PŘIPRAVUJEME</span>
+          </div>
+          <div class="news-layout">
+            <div class="news-primary">
+              <p class="story-kicker">REDAKCE PŘIPRAVUJE</p>
+              <h3>Události, experimenty a zprávy ze světa Pekárny 404</h3>
+              <p>Reportáže z akcí, rozhovory, recenze a občas i překvapivé archivní souvislosti. První články zveřejníme tady — se štítky pro snadné hledání.</p>
+              <div class="tags"><span>#laboratoř</span><span>#reportáže</span><span>#rozhovory</span><span>#historie</span></div>
+            </div>
+            <aside class="agent-panel">
+              <p class="eyebrow">Interní sdělení</p>
+              <h3>Stanovisko Agenta 404</h3>
+              <blockquote>„Veškeré experimenty probíhají podle plánu. Plán je průběžně aktualizován.“</blockquote>
+              <p class="agent-sign">AGENT 404 <span>— QUALITY CONTROL</span></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="merch" class="shell content-section merch-section" aria-labelledby="merch-heading">
+        <div>
+          <p class="eyebrow">Obchodní oddělení / katalog</p>
+          <h2 id="merch-heading">Firemní merch</h2>
+          <p>Hrnek, výzkumný deník a další laboratorní vybavení do civilního provozu. Katalog připravujeme.</p>
+        </div>
+        <div class="merch-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          OBJEDNÁVKY MOMENTÁLNĚ NEDOSTUPNÉ
+        </div>
+      </section>
+
+      <section id="onas" class="about shell">
+        <p><strong>Pekárna 404</strong> vznikla z experimentování s pečením a z přesvědčení, že i neúspěšný koláč si zaslouží řádný protokol.</p>
+        <p>Skutečné výsledky najdete v <a href="https://github.com/bakery404/bakery_lab">laboratorním archivu</a>. Zbytek je věcí tiskového oddělení.</p>
+      </section>
+    </main>
+    <footer class="footer"><div class="shell footer-inner"><span>⚙ PEKÁRNA 404</span><span>Every bug is edible. Usually.</span><span>© {new Date().getFullYear()} · BUILD 0.1</span></div></footer>
+  </body>
 </html>
+
+<style is:global>
+  :root{font-family:'DM Sans',system-ui,sans-serif;color:#f5e5d2;background:#1a110e;font-synthesis:none;scroll-behavior:smooth}
+  *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 93% 8%,#4c2818 0,transparent 33%),#1a110e;line-height:1.55}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #e8a267;outline-offset:4px}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif}h2{font-size:clamp(1.55rem,2.4vw,2.35rem)}.shell{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+  .site-header{position:relative;z-index:2;border-bottom:1px solid #89503770;background:#190f0cce}.nav-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:26px}.brand{display:flex;align-items:center;gap:11px;color:#dda16c;font-family:Georgia,serif;font-size:1.15rem;white-space:nowrap;letter-spacing:.02em}.brand strong{font-size:1.42rem}.brand-mark{font-size:2rem}.nav-inner nav{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;font-size:.84rem}.nav-inner nav a{opacity:.82}.nav-inner nav a:hover,.text-link:hover{color:#eda56f;opacity:1}.build-status{font-size:.63rem;letter-spacing:.09em;color:#d4a47d;white-space:nowrap}.build-status span{color:#b4a66f}
+  .hero{display:grid;grid-template-columns:1fr .93fr;gap:48px;align-items:center;padding-top:74px;padding-bottom:70px}.eyebrow{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;color:#d99566;margin-bottom:16px}.hero h1{font-size:clamp(2.6rem,4.7vw,5rem);line-height:1.14;letter-spacing:-.045em;max-width:680px;margin-bottom:24px}.hero h1 em{color:#d8aa7b;font-weight:400}.period{color:#d78b55}.hero-intro{max-width:580px;font-size:1.04rem;color:#cbb9aa;line-height:1.85}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin:29px 0}.button{padding:14px 20px;border-radius:5px;font-weight:700;font-size:.86rem;transition:transform .15s,background .15s}.button:hover{transform:translateY(-2px)}.button-primary{background:linear-gradient(125deg,#b96b35,#87421f);color:#fff3e5;border:1px solid #e19b65}.button-secondary{border:1px solid #975b3a;color:#f6dac4}.button span{margin-left:10px}.microcopy{color:#b1846b;font-size:.68rem;letter-spacing:.13em;margin-bottom:0}
+  .hero-visual{min-height:410px;border:1px solid #a369455e;padding:15px;background:linear-gradient(155deg,#3b2119,#1c1411 55%,#5b3320);box-shadow:0 20px 70px #0804038a;transform:rotate(1deg)}.hero-visual-inner{height:100%;min-height:380px;position:relative;border:1px solid #a16d4657;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(circle,#9b5b2b30 5%,transparent 56%),repeating-linear-gradient(45deg,transparent 0 24px,#e6a56a05 24px 25px)}.hero-gear{font-size:15rem;color:#bf774036;position:absolute;top:-104px;right:-15px;line-height:1}.visual-label{font-size:.77rem;letter-spacing:.25em;color:#b58d6f;margin-bottom:36px}.hero-placeholder{font-family:Georgia,serif;font-style:italic;text-align:center;color:#e4b98e;font-size:1.65rem;line-height:1.45;max-width:320px}.hero-visual-foot{position:absolute;bottom:22px;font-size:.65rem;letter-spacing:.14em;color:#a27b66}
+  .section-title{margin-bottom:20px}.section-title .eyebrow{margin-bottom:5px}.section-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.section-card{min-height:185px;padding:24px;background:#ecdbc2;color:#332015;border-radius:4px;border:1px solid #cb9a6c;transition:transform .15s}.section-card:hover{transform:translateY(-4px)}.card-number{display:block;color:#9a643f;font-size:.67rem;font-weight:700;letter-spacing:.15em;margin-bottom:18px}.section-card h3{display:flex;justify-content:space-between;font-size:1.2rem;margin-bottom:12px}.section-card h3 span{color:#a76c47}.section-card p{color:#725640;font-size:.9rem;margin:0}
+  .content-section{padding-block:85px 45px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px;border-bottom:1px solid #92573466;padding-bottom:15px}.section-heading h2{margin-bottom:0}.section-heading .eyebrow{margin-bottom:8px}.text-link{color:#e2a36e;font-size:.84rem}.experiments{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.experiment{background:#291813;border:1px solid #7d492e;border-radius:6px;overflow:hidden}.experiment-art{height:155px;position:relative;display:grid;place-items:center;overflow:hidden;background:#5b2d26}.experiment-art.lemon{background:#655022}.experiment-art.strawberry{background:#64312e}.experiment-art.peanut{background:#543826}.experiment-art.orange{background:#704321}.experiment-art:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,#00000000 0 18px,#ffffff07 18px 19px)}.art-center{font-size:4rem;color:#e4b48069}.experiment-id{position:absolute;top:10px;left:10px;border:1px solid #f2c08a90;padding:3px 7px;background:#21130eca;font-size:.7rem;z-index:1}.art-note{position:absolute;bottom:10px;font-size:.57rem;letter-spacing:.12em;color:#ffe5c7d9;z-index:1}.experiment-info{padding:15px}.experiment-status{color:#d79b6f;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;margin-bottom:8px}.experiment-info h3{font-size:1rem;line-height:1.35;margin-bottom:8px}.experiment-info>p:last-child{font-size:.78rem;color:#cdb6a4;margin:0}.under-note{color:#a98c77;font-size:.77rem;margin-top:17px}
+  .news-wrap{background:linear-gradient(140deg,#261711,#351e15 47%,#24150f);border-block:1px solid #6c3e27}.news-wrap .content-section{padding-bottom:85px}.issue-label{font-size:.72rem;letter-spacing:.1em;color:#d5a077}.news-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:22px}.news-primary{background:linear-gradient(135deg,#3b271b,#271812);border:1px solid #885637;padding:35px;min-height:260px}.story-kicker{font-size:.7rem;letter-spacing:.15em;color:#dda16a}.news-primary h3{font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.4}.news-primary p:not(.story-kicker){color:#d5bba6;font-size:.9rem;max-width:570px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}.tags span{border:1px solid #805037;border-radius:100px;padding:5px 10px;color:#dfb48e;font-size:.75rem}.agent-panel{background:#e5ccaa;color:#332019;padding:34px;border:4px double #855434}.agent-panel .eyebrow{color:#945930}.agent-panel h3{font-size:1.5rem}.agent-panel blockquote{margin:20px 0;font-family:Georgia,serif;font-style:italic;line-height:1.8}.agent-sign{font-weight:700;letter-spacing:.07em;color:#7f4529}.agent-sign span{font-size:.65rem;font-weight:400}
+  .merch-section{display:flex;align-items:center;justify-content:space-between;gap:30px}.merch-section h2{margin-bottom:15px}.merch-section p:last-child{max-width:620px;color:#cbb3a0}.merch-status{border:1px solid #92633d;padding:18px;color:#d5a47f;font-size:.72rem;letter-spacing:.1em;max-width:290px}.status-dot{display:inline-block;width:7px;height:7px;margin-right:8px;background:#d39a61;border-radius:50%}.about{display:flex;gap:50px;border-top:1px solid #63442f;padding-block:30px 60px}.about p{max-width:50%;font-size:.85rem;color:#bea38c}.about a{color:#e5a56f;text-decoration:underline}.footer{border-top:1px solid #69412b;background:#130b09}.footer-inner{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:.76rem;color:#b68d72}.footer-inner span:first-child{color:#e2a36b;font-family:Georgia,serif;font-weight:700}
+  @media(max-width:1000px){.build-status{display:none}.experiments{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:25px}.hero-visual{min-height:350px}.hero-visual-inner{min-height:320px}}
+  @media(max-width:720px){.shell{width:min(100% - 28px,1180px)}.nav-inner{padding-block:16px;flex-direction:column;gap:12px}.nav-inner nav{gap:12px;font-size:.75rem}.hero{grid-template-columns:1fr;padding-block:46px}.hero-visual{min-height:250px;transform:none}.hero-visual-inner{min-height:235px}.hero-placeholder{font-size:1.3rem}.section-cards{grid-template-columns:1fr}.section-card{min-height:150px}.experiments{grid-template-columns:repeat(2,minmax(0,1fr))}.news-layout{grid-template-columns:1fr}.merch-section{align-items:flex-start;flex-direction:column}.about{flex-direction:column;gap:5px}.about p{max-width:100%}.footer-inner{flex-wrap:wrap;justify-content:center;text-align:center;padding:25px 0}.content-section{padding-block:60px 35px}}
+  @media(max-width:410px){.experiments{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column}.hero h1{font-size:2.55rem}.buttons{flex-direction:column}.button{text-align:center}}
+  @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.button,.section-card{transition:none}}
+</style>
