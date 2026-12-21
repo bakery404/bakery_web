@@ -1,0 +1,32 @@
+---
+import '../styles/site.css';
+interface Props { title?: string; description?: string; current?: string }
+const { title = 'Pekárna 404', description = 'Pekárna 404 — experimentální pekařská laboratoř. Recepty, skutečné experimenty a zpravodaj 404 TIMES.', current = '' } = Astro.props;
+const nav = [["Domů","/"],["Laboratoř","/laborator"],["404 TIMES","/404-times"],["E-shop","/eshop"],["O nás","/o-nas"]];
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#20130f" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, 'https://pekarna404.cz').toString()} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell nav-inner">
+        <nav aria-label="Hlavní navigace">
+          {nav.map(([label, href]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <span class="build-status">BUILD: EXPERIMENTAL <span aria-hidden="true">●</span></span>
+      </div>
+    </header>
+    <main class="page-main"><slot /></main>
+    <footer class="footer"><div class="shell footer-inner"><span>⚙ PEKÁRNA 404</span><span>Every bug is edible. Usually.</span><span>© {new Date().getFullYear()} · BUILD: EXPERIMENTAL</span></div></footer>
+  </body>
+</html>
