@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import { experiments } from '../data/experiments';
+---
+<Layout title="Laboratoř | Pekárna 404" current="/laborator" description="Laboratoř Pekárny 404 — skutečné experimenty, receptury a verze koláčů.">
+  <section class="shell page-intro">
+    <p class="eyebrow">Research & development</p>
+    <h1>Laboratoř</h1>
+    <p>Naše skutečné experimenty s koláči. Každá receptura má vlastní evidenční číslo, verze a zaznamenané výsledky. Úspěšné i neúspěšné pokusy patří do stejného protokolu.</p>
+  </section>
+  <section class="shell content-section lab-intro" aria-labelledby="experiments-heading">
+    <div class="section-heading">
+      <div><p class="eyebrow">Laboratorní evidence</p><h2 id="experiments-heading">Experimenty</h2></div>
+      <a class="text-link" href="https://github.com/bakery404/bakery_lab" target="_blank" rel="noopener noreferrer">Laboratorní dokumentace ↗</a>
+    </div>
+    <div class="experiments experiments-full">
+      {experiments.map((exp) => <article class="experiment">
+        <div class={`experiment-art ${exp.tone}`} aria-label="Zástupná grafika, reálné fotografie budou doplněny">
+          <span class="experiment-id">{exp.id}</span><span class="art-center" aria-hidden="true">⚗</span><span class="art-note">FOTO PŘIPRAVUJEME</span>
+        </div>
+        <div class="experiment-info"><p class="experiment-status">{exp.status}</p><h3>{exp.name}</h3><p>{exp.detail}</p></div>
+      </article>)}
+    </div>
+    <p class="lab-note">Fotografie a podrobnosti postupně doplňujeme z reálných laboratorních záznamů. Zástupná grafika není fotografií hotového koláče.</p>
+  </section>
+</Layout>
