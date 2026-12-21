@@ -73,3 +73,11 @@
 
 /* 404 TIMES: transparent light metal logo on dark page backgrounds */
 .times-brand-heading{margin:0;line-height:1}.times-logo{display:block;width:100%;height:auto;object-fit:contain;object-position:left center}.times-logo--hero{max-width:560px;margin:6px 0 16px}.times-logo--section{max-width:255px;max-height:105px}.times-logo-fallback{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(2rem,4vw,3.8rem);line-height:1.15}.times-brand-heading[hidden],.times-brand-heading img[hidden]{display:none}@media(max-width:720px){.times-logo--hero{max-width:100%}.times-logo--section{max-width:220px}}
+
+/* Current 404 TIMES edition: modern masthead; historic issues get their own period typography later. */
+.newspaper-preview .paper-masthead--modern{background:linear-gradient(130deg,#281710,#44291c 60%,#291811);border:1px solid #9a6d4a;padding:15px 20px;margin:-5px -5px 16px}
+.paper-masthead-logo{display:block;width:100%;max-width:570px;height:auto;margin:0 auto}
+.paper-masthead-fallback{display:block;text-align:center;font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(2rem,4vw,3rem);color:#f5dbc0}
+.paper-masthead-fallback[hidden]{display:none}
+.newspaper-preview .paper-meta{margin-bottom:15px}
+@media(max-width:720px){.newspaper-preview .paper-masthead--modern{padding:10px 12px;margin:0 0 15px}}
