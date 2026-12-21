@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+---
+<Layout title="E-shop | Pekárna 404" current="/eshop" description="Experimentální katalog koláčů a firemního merche Pekárny 404. Objednávky nejsou dostupné.">
+  <section class="shell page-intro">
+    <p class="eyebrow">Obchodní oddělení / experimentální katalog</p>
+    <h1>E-shop</h1>
+    <p>Dvě oddělení, několik produktů a žádný funkční nákupní košík. Všechny uvedené ceny jsou záměrně inspirované chybovými kódy.</p>
+  </section>
+  <section class="shell content-section" aria-labelledby="products-heading" style="padding-top:10px">
+    <div class="section-heading"><div><p class="eyebrow">Nabídka výrobků</p><h2 id="products-heading">Katalog</h2></div><span class="issue-label">OBJEDNÁVKY NEDOSTUPNÉ</span></div>
+    <div class="shop-categories">
+      <div class="shop-category">
+        <p class="card-number">01 / ODDĚLENÍ</p><h2>Koláče</h2>
+        <p>Výsledky experimentování v podobě pomyslného katalogu. Skutečné receptury najdete v Laboratoři.</p>
+        <div class="shop-items">
+          <div class="shop-product"><div><strong>Čokoládovo-borůvkový</strong><span class="shop-code">404 — Not Found</span></div><span class="shop-price">404 Kč</span></div>
+          <div class="shop-product"><div><strong>Honey Lemon</strong><span class="shop-code">503 — Service Unavailable</span></div><span class="shop-price">503 Kč</span></div>
+          <div class="shop-product"><div><strong>Banánovo-arašídový</strong><span class="shop-code">409 — Conflict</span></div><span class="shop-price">409 Kč</span></div>
+        </div>
+      </div>
+      <div class="shop-category">
+        <p class="card-number">02 / ODDĚLENÍ</p><h2>Merch</h2>
+        <p>Firemní předměty, které by měl mít každý správně vedený výzkumný ústav. Nebo alespoň jeho imaginární zaměstnanci.</p>
+        <div class="shop-items">
+          <div class="shop-product"><div><strong>Laboratorní hrnek</strong><span class="shop-code">418 — I'm a Teapot</span></div><span class="shop-price">418 Kč</span></div>
+          <div class="shop-product"><div><strong>Výzkumný deník</strong><span class="shop-code">403 — Forbidden</span></div><span class="shop-price">403 Kč</span></div>
+          <div class="shop-product"><div><strong>Tričko Pekárna 404</strong><span class="shop-code">500 — Internal Server Error</span></div><span class="shop-price">500 Kč</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="shop-disclaimer"><strong>Upozornění:</strong> Tento e-shop je součástí experimentální prezentace Pekárny 404. Produkty zde nejsou nabízeny k prodeji, ceny jsou fiktivní a objednávky ani platby nejsou umožněny.</p>
+  </section>
+</Layout>
