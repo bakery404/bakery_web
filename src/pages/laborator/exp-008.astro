@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/BaseLayout.astro';
+const base = 'https://raw.githubusercontent.com/bakery404/bakery_lab/main/experiments/apple-pear/photos/v1.0/';
+const photos = [
+  { file: 'preparation.webp', title: 'Příprava', note: 'Ovoce a těsto před pečením.' },
+  { file: 'after-35min-145c.webp', title: 'Kontrola po 35 minutách', note: '145 °C, teplota středu přibližně 67,3 °C.' },
+  { file: 'baked.webp', title: 'Po dopékání', note: 'Celkem 40 minut, střed přes 75 °C.' },
+  { file: 'product.webp', title: 'Hotový prototyp', note: 'Fotodokumentace upečené verze 1.0.' },
+];
+const ingredients = [
+  ['Polotučný tvaroh', '200 g'], ['Jablka Idared', '150 g'],
+  ['Hruška', '50 g'], ['Ovesná mouka', '35 g'], ['Vejce', '2 ks'],
+  ['Olej', '1 PL'], ['Prášek do pečiva', '½ ČL'], ['Skořice na povrch', '½ ČL'],
+];
+---
+<Layout title="EXP-008 · Jablečno-hruškový | Pekárna 404" current="/laborator" description="Skutečný laboratorní záznam EXP-008: jablečno-hruškový koláč v1.0, receptura, průběh pečení, měření a čtyři fotografie.">
+  <article class="shell exp-detail">
+    <nav class="exp-breadcrumb" aria-label="Drobečková navigace"><a href="/laborator">← Laboratoř</a><span aria-hidden="true"> / </span><span>EXP-008</span></nav>
+    <div class="exp-detail-hero">
+      <div class="exp-detail-heading">
+        <p class="eyebrow">Laboratorní protokol · EXP-008</p>
+        <h1>Jablečno-hruškový koláč</h1>
+        <p class="exp-subtitle">Apple & Pear · experimentální ovocný tvarohový koláč</p>
+        <div class="exp-detail-badges"><span>Verze 1.0</span><span>24. 12. 2026</span><span>Experimental</span></div>
+        <p>První upečená verze: struktura po rozkrojení drží tvar, povrch zezlátl a jednotlivé druhy ovoce jsou vzhledově obtížně rozlišitelné. Chuťové hodnocení zatím neproběhlo.</p>
+        <a class="exp-source-link" href="https://github.com/bakery404/bakery_lab/blob/main/experiments/apple-pear/README.md" target="_blank" rel="noopener noreferrer">Úplný laboratorní zápis na GitHubu ↗</a>
+      </div>
+      <figure class="exp-detail-cover">
+        <img src={base + 'product.webp'} alt="Skutečná produktová fotografie hotového jablečno-hruškového koláče EXP-008, verze 1.0" />
+        <figcaption>FOTODOKUMENTACE / VERZE 1.0</figcaption>
+      </figure>
+    </div>
+
+    <section class="exp-detail-section" aria-labelledby="gallery-title">
+      <div class="exp-detail-section-head"><p class="eyebrow">Záznam pečení</p><h2 id="gallery-title">Fotodokumentace</h2><p>Čtyři skutečné fotografie z prvního pokusu, seřazené podle průběhu experimentu.</p></div>
+      <div class="exp-photo-grid">
+        {photos.map((photo, i) => <figure class="exp-photo">
+          <a href={base + photo.file} target="_blank" rel="noopener noreferrer" aria-label={`Zobrazit fotografii: ${photo.title}`}>
+            <img src={base + photo.file} alt={`EXP-008 v1.0 — ${photo.title}`} loading="lazy" />
+          </a>
+          <figcaption><span class="exp-photo-number">{String(i + 1).padStart(2, '0')}</span><div><strong>{photo.title}</strong><p>{photo.note}</p></div></figcaption>
+        </figure>)}
+      </div>
+    </section>
+
+    <div class="exp-detail-columns">
+      <section class="exp-paper" aria-labelledby="recipe-title">
+        <p class="eyebrow">Původní návrh · v1.0</p>
+        <h2 id="recipe-title">Receptura</h2>
+        <p>Receptura dohodnutá před pečením. Samostatný záznam skutečně navážených množství nebyl doložen.</p>
+        <table class="exp-ingredient-table"><thead><tr><th>Surovina</th><th>Množství</th></tr></thead><tbody>
+          {ingredients.map(([name, amount]) => <tr><td>{name}</td><td>{amount}</td></tr>)}
+        </tbody></table>
+        <p class="exp-fineprint">Zamýšlený poměr jablek a hrušek 3:1. Na první pokus byla použita jablka Idared místo nedostupných Granny Smith.</p>
+      </section>
+      <section class="exp-paper" aria-labelledby="measure-title">
+        <p class="eyebrow">Siguro AF-R550</p>
+        <h2 id="measure-title">Pečení a měření</h2>
+        <div class="exp-stats"><div><strong>40</strong><span>minut celkem</span></div><div><strong>145 °C</strong><span>prvních 35 minut</span></div><div><strong>135 °C</strong><span>posledních 5 minut</span></div></div>
+        <ol class="exp-timeline">
+          <li><span>25. minuta</span><strong>53,3 °C</strong><p>První kontrola teploty středu.</p></li>
+          <li><span>35. minuta</span><strong>cca 67,3 °C</strong><p>Další kontrola, poté dopékání.</p></li>
+          <li><span>40. minuta</span><strong>více než 75 °C</strong><p>Špejle bez těsta, střed se viditelně nehýbal.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="exp-detail-section exp-conclusion" aria-labelledby="result-title">
+      <p class="eyebrow">Vyhodnocení · předběžné</p>
+      <h2 id="result-title">Co víme po v1.0?</h2>
+      <div class="exp-conclusion-grid">
+        <div><h3>Potvrzená pozorování</h3><p>Koláč držel tvar, řez měl světlou tvarohovou strukturu a viditelné kousky ovoce. Povrch i okraje zezlátly; skořice byla místy rozložena nerovnoměrně.</p></div>
+        <div><h3>Čeká na ověření</h3><p>Chuť, kyselost a konzistence při konzumaci zatím nebyly hodnoceny. Verze 1.0 nemá status Stable.</p></div>
+        <div><h3>Možná verze 2.0</h3><p>Prověřit Granny Smith, poměr tvarohu k ovoci, odlišné krájení a rovnoměrnější posyp skořicí. Zatím jde o předběžné návrhy.</p></div>
+      </div>
+    </section>
+    <a class="exp-back-link" href="/laborator">← Zpět do Laboratoře</a>
+  </article>
+</Layout>
