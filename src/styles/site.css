@@ -155,3 +155,15 @@
 @media(max-width:720px){.lab-feature{grid-template-columns:1fr}.lab-feature-photo{min-height:265px}.lab-feature-copy{padding:25px}.lab-archive-heading{margin-top:42px}.exp-detail-hero,.exp-detail-columns{grid-template-columns:1fr}.exp-detail-cover img{height:330px;min-height:0}.exp-detail-hero{padding-bottom:40px}.exp-detail{padding-top:24px;padding-bottom:60px}.exp-conclusion-grid{grid-template-columns:1fr;gap:18px}}
 @media(max-width:410px){.exp-photo-grid{grid-template-columns:1fr}.exp-photo img{height:240px}.exp-stats{gap:7px}.exp-stats strong{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.lab-feature,.exp-photo img{transition:none}}
+
+/* Unified laboratory cards: real photo when documented, placeholder otherwise. */
+.experiment-photo-link{display:block;position:relative;color:inherit;isolation:isolate}
+.experiment-photo-link img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .2s ease}
+.experiment-photo-link:hover img{transform:scale(1.045)}
+.experiment-photo-link:after{background:linear-gradient(180deg,#160c0950 0%,transparent 42%,#160c09b8 100%)}
+.experiment-photo-link .experiment-id,.experiment-photo-link .art-note{z-index:2}
+.experiment-photo-link .art-note{left:10px;right:10px;text-align:center;color:#fff4e8;font-weight:700;text-shadow:0 1px 5px #140b09}
+.experiment-info>p:not(.experiment-status){font-size:.78rem;color:#cdb6a4;margin:0}
+.experiment-record-link{display:inline-block;margin-top:12px;font-size:.76rem;font-weight:700;color:#eab486!important}
+.experiment-record-link:hover{color:#ffcf9f!important;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.experiment-photo-link img{transition:none}}
