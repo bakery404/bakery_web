@@ -190,3 +190,16 @@
 .exp-record-note strong{color:#eed0b3}
 .exp-record-note a{color:#e7ad7b;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.experiment-placeholder-link .art-center{transition:none}}
+
+
+/* In-page photo lightbox (native dialog: Escape, focus and backdrop). */
+.photo-lightbox{position:fixed;inset:0;box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:24px;border:0;background:transparent;color:#f5e5d2;overflow:auto}
+.photo-lightbox::backdrop{background:rgba(10,6,5,.9);backdrop-filter:blur(6px)}
+.photo-lightbox[open]{display:flex;align-items:center;justify-content:center}
+.photo-lightbox-inner{position:relative;max-width:min(1100px,100%);max-height:calc(100dvh - 48px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.photo-lightbox-image{display:block;max-width:100%;max-height:calc(100dvh - 110px);height:auto;width:auto;object-fit:contain;box-shadow:0 12px 50px #000a}
+.photo-lightbox-caption{font-size:.83rem;color:#e8c19e;text-align:center;margin:0;max-width:750px}
+.photo-lightbox-close{position:absolute;right:0;top:0;transform:translate(25%,-45%);width:42px;height:42px;border:1px solid #ba8a65;border-radius:50%;background:#291813;color:#fff4e8;font-size:1.75rem;line-height:1;cursor:pointer;z-index:2}
+.photo-lightbox-close:hover{background:#613c25}
+.exp-photo a[data-photo-lightbox]{cursor:zoom-in}
+@media(max-width:720px){.photo-lightbox{padding:14px}.photo-lightbox-inner{max-height:calc(100dvh - 28px)}.photo-lightbox-image{max-height:calc(100dvh - 100px)}.photo-lightbox-close{right:7px;top:7px;transform:none}}
