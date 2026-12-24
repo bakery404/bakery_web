@@ -203,3 +203,15 @@
 .photo-lightbox-close:hover{background:#613c25}
 .exp-photo a[data-photo-lightbox]{cursor:zoom-in}
 @media(max-width:720px){.photo-lightbox{padding:14px}.photo-lightbox-inner{max-height:calc(100dvh - 28px)}.photo-lightbox-image{max-height:calc(100dvh - 100px)}.photo-lightbox-close{right:7px;top:7px;transform:none}}
+
+
+/* Photo-gallery navigation: visible arrows and click targets on image edges. */
+.photo-lightbox-stage{position:relative;display:flex;align-items:center;justify-content:center;max-width:100%;min-width:0}
+.photo-lightbox-stage .photo-lightbox-image{cursor:pointer;user-select:none;-webkit-user-drag:none}
+.photo-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;display:grid;place-items:center;width:47px;height:58px;border:1px solid #d5a77f99;background:#21130ed9;color:#fff4e8;font-size:2.55rem;line-height:1;cursor:pointer;border-radius:4px;box-shadow:0 3px 14px #0006}
+.photo-lightbox-nav:hover,.photo-lightbox-nav:focus-visible{background:#78482c;color:#fff}
+.photo-lightbox-nav[hidden]{display:none}
+.photo-lightbox-prev{left:10px}
+.photo-lightbox-next{right:10px}
+.photo-lightbox-count{font-size:.76rem;letter-spacing:.1em;color:#dab38d;margin:0;text-align:center}
+@media(max-width:720px){.photo-lightbox-nav{width:37px;height:49px;font-size:2rem}.photo-lightbox-prev{left:3px}.photo-lightbox-next{right:3px}}
