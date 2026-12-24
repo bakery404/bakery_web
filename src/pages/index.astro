@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/BaseLayout.astro';
 import { experiments } from '../data/experiments';
+const latestLab = experiments.find((exp) => exp.id === 'EXP-008');
 ---
 <Layout title="Pekárna 404 — Experimentální pekařská laboratoř" current="/">
   <section id="uvod" class="hero">
@@ -23,7 +24,7 @@ import { experiments } from '../data/experiments';
   <section class="shell home-feature" aria-labelledby="latest-heading">
     <div class="section-heading"><div><p class="eyebrow">Z jednotlivých oddělení</p><h2 id="latest-heading">Novinky z Pekárny 404</h2></div></div>
     <div class="page-card-grid">
-      <a class="page-card" href="/laborator"><p class="eyebrow">Laboratoř / Experimenty</p><h3>{experiments[4].id}: {experiments[4].name}</h3><p>Další vývoj krupicového koláče. Dokumentujeme i pokusy, které nevyšly.</p><span class="card-action">Do Laboratoře ↗</span></a>
+      {latestLab && <a class="page-card" href={latestLab.href ?? '/laborator'}><p class="eyebrow">Laboratoř / Nový experiment</p><h3>{latestLab.id}: {latestLab.name}</h3><p>Nový jablečno-hruškový koláč v1.0 je upečený a zdokumentovaný. Máme fotografie i záznam pečení; chuťové hodnocení zatím čeká.</p><span class="card-action">Otevřít laboratorní protokol ↗</span></a>}
       <a class="page-card" href="/404-times"><p class="eyebrow">404 TIMES / Redakce</p><h3>Redakce přijala první elektronickou zprávu</h3><p>Poštovní oddělení bylo prověřeno testovacím e-mailem. Agent 404 tvrdí, že znal jeho obsah předem.</p><span class="card-action">Otevřít 404 TIMES ↗</span></a>
       <a class="page-card" href="/eshop"><p class="eyebrow">Obchodní oddělení</p><h3>E-shop je představen. Objednávky nejsou.</h3><p>Koláče i firemní předměty mají své místo v katalogu. Nákupní systém dosud nebyl nalezen.</p><span class="card-action">Do E-shopu ↗</span></a>
     </div>
