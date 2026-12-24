@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/BaseLayout.astro';
+import PhotoLightbox from '../../components/PhotoLightbox.astro';
 const base = 'https://raw.githubusercontent.com/bakery404/bakery_lab/main/experiments/apple-pear/photos/v1.0/';
 const photos = [
   { file: 'preparation.webp', title: 'Příprava', note: 'Ovoce a těsto před pečením.' },
@@ -35,7 +36,7 @@ const ingredients = [
       <div class="exp-detail-section-head"><p class="eyebrow">Záznam pečení</p><h2 id="gallery-title">Fotodokumentace</h2><p>Čtyři skutečné fotografie z prvního pokusu, seřazené podle průběhu experimentu.</p></div>
       <div class="exp-photo-grid">
         {photos.map((photo, i) => <figure class="exp-photo">
-          <a href={base + photo.file} target="_blank" rel="noopener noreferrer" aria-label={`Zobrazit fotografii: ${photo.title}`}>
+          <a href={base + photo.file} data-photo-lightbox aria-label={`Zobrazit fotografii: ${photo.title}`}>
             <img src={base + photo.file} alt={`EXP-008 v1.0 — ${photo.title}`} loading="lazy" />
           </a>
           <figcaption><span class="exp-photo-number">{String(i + 1).padStart(2, '0')}</span><div><strong>{photo.title}</strong><p>{photo.note}</p></div></figcaption>
@@ -76,4 +77,5 @@ const ingredients = [
     </section>
     <a class="exp-back-link" href="/laborator">← Zpět do Laboratoře</a>
   </article>
+  <PhotoLightbox />
 </Layout>
