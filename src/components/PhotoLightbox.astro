@@ -1,8 +1,13 @@
-<dialog class="photo-lightbox" aria-label="Zvětšená fotografie laboratorního experimentu">
+<dialog class="photo-lightbox" aria-label="Fotogalerie laboratorního experimentu">
   <div class="photo-lightbox-inner">
-    <button class="photo-lightbox-close" type="button" aria-label="Zavřít zvětšenou fotografii">×</button>
-    <img class="photo-lightbox-image" alt="" />
-    <p class="photo-lightbox-caption"></p>
+    <button class="photo-lightbox-close" type="button" aria-label="Zavřít fotogalerii">×</button>
+    <div class="photo-lightbox-stage">
+      <button class="photo-lightbox-nav photo-lightbox-prev" type="button" aria-label="Předchozí fotografie">‹</button>
+      <img class="photo-lightbox-image" alt="" title="Kliknutím na levý nebo pravý okraj přejdete na další fotografii" />
+      <button class="photo-lightbox-nav photo-lightbox-next" type="button" aria-label="Další fotografie">›</button>
+    </div>
+    <p class="photo-lightbox-caption" aria-live="polite"></p>
+    <p class="photo-lightbox-count" aria-live="polite"></p>
   </div>
 </dialog>
 
@@ -10,29 +15,68 @@
   const dialog = document.querySelector<HTMLDialogElement>('.photo-lightbox');
   const image = dialog?.querySelector<HTMLImageElement>('.photo-lightbox-image');
   const caption = dialog?.querySelector<HTMLElement>('.photo-lightbox-caption');
+  const count = dialog?.querySelector<HTMLElement>('.photo-lightbox-count');
   const closeButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-close');
+  const prevButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-prev');
+  const nextButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-next');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-photo-lightbox]'));
+  let currentIndex = 0;
+  let previousFocus: HTMLElement | null = null;
 
-  if (dialog && image && caption && closeButton) {
-    document.querySelectorAll<HTMLAnchorElement>('a[data-photo-lightbox]').forEach((link) => {
+  if (dialog && image && caption && count && closeButton && prevButton && nextButton && links.length) {
+    const showPhoto = (index: number) => {
+      currentIndex = (index + links.length) % links.length;
+      const link = links[currentIndex];
+      const thumbnail = link.querySelector<HTMLImageElement>('img');
+      image.src = link.href;
+      image.alt = thumbnail?.alt ?? 'Fotografie laboratorního experimentu';
+      caption.textContent = image.alt;
+      count.textContent = `${currentIndex + 1} / ${links.length}`;
+      prevButton.hidden = links.length <= 1;
+      nextButton.hidden = links.length <= 1;
+    };
+
+    links.forEach((link, index) => {
       link.addEventListener('click', (event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const thumbnail = link.querySelector<HTMLImageElement>('img');
-        image.src = link.href;
-        image.alt = thumbnail?.alt ?? 'Fotografie laboratorního experimentu';
-        caption.textContent = thumbnail?.alt ?? '';
+        previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        showPhoto(index);
         if (!dialog.open) dialog.showModal();
         closeButton.focus();
       });
     });
 
+    prevButton.addEventListener('click', () => showPhoto(currentIndex - 1));
+    nextButton.addEventListener('click', () => showPhoto(currentIndex + 1));
     closeButton.addEventListener('click', () => dialog.close());
+
+    // The left and right quarter of the photograph are also navigation targets.
+    image.addEventListener('click', (event) => {
+      if (links.length < 2) return;
+      const bounds = image.getBoundingClientRect();
+      const position = (event.clientX - bounds.left) / bounds.width;
+      if (position < 0.25) showPhoto(currentIndex - 1);
+      else if (position > 0.75) showPhoto(currentIndex + 1);
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' && links.length > 1) {
+        event.preventDefault();
+        showPhoto(currentIndex - 1);
+      } else if (event.key === 'ArrowRight' && links.length > 1) {
+        event.preventDefault();
+        showPhoto(currentIndex + 1);
+      }
+    });
+
     dialog.addEventListener('click', (event) => {
-      // Click on the backdrop, not on the photograph or its caption.
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
       image.removeAttribute('src');
+      previousFocus?.focus();
+      previousFocus = null;
     });
   }
 </script>
