@@ -22,8 +22,8 @@ import { experiments } from '../data/experiments';
             <span class="art-note">FOTODOKUMENTACE · OTEVŘÍT ZÁZNAM ↗</span>
           </a>
         ) : (
-          <div class={`experiment-art ${exp.tone}`} aria-label="Zástupná grafika, reálné fotografie budou doplněny">
-            <span class="experiment-id">{exp.id}</span><span class="art-center" aria-hidden="true">⚗</span><span class="art-note">FOTO PŘIPRAVUJEME</span>
+          <div class={`experiment-art ${exp.tone}`} aria-label={exp.plan ? "Plánovaný experiment, dosud nepečeno" : "Zástupná grafika, reálné fotografie budou doplněny"}>
+            <span class="experiment-id">{exp.id}</span><span class="art-center" aria-hidden="true">⚗</span><span class="art-note">{exp.plan ? "PLÁNOVANÝ EXPERIMENT" : "FOTO PŘIPRAVUJEME"}</span>
           </div>
         )}
         <div class="experiment-info">
@@ -31,9 +31,10 @@ import { experiments } from '../data/experiments';
           <h3>{exp.name}</h3>
           <p>{exp.detail}</p>
           {exp.photo && exp.href && <a class="experiment-record-link" href={exp.href}>Zobrazit laboratorní protokol →</a>}
+          {exp.plan && <a class="experiment-record-link" href={exp.plan} target="_blank" rel="noopener noreferrer">Návrh experimentu na GitHubu ↗</a>}
         </div>
       </article>)}
     </div>
-    <p class="lab-note">Experimenty s doloženou fotodokumentací zobrazujeme se skutečnou fotografií a odkazem na laboratorní protokol. Kde fotografie ještě nebyly doplněny, ponecháváme zástupnou grafiku; jednotlivé záznamy budeme postupně rozšiřovat.</p>
+    <p class="lab-note">Experimenty s doloženou fotodokumentací zobrazujeme se skutečnou fotografií a odkazem na laboratorní protokol. Dosud nepečené projekty jsou označené „Plánováno“; u uskutečněných pokusů bez doplněných fotografií zůstává zástupná grafika. Záznamy budeme postupně rozšiřovat.</p>
   </section>
 </Layout>
