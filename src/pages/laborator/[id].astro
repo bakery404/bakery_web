@@ -1,0 +1,92 @@
+---
+import Layout from '../../layouts/BaseLayout.astro';
+import { labRecords, type LabRecord } from '../../data/labRecords';
+
+export function getStaticPaths() {
+  return labRecords.map((record) => ({ params: { id: record.id.toLowerCase() }, props: { record } }));
+}
+const { record } = Astro.props as { record: LabRecord };
+---
+<Layout title={`${record.id} · ${record.title} | Pekárna 404`} current="/laborator" description={`${record.id}: ${record.summary}`}>
+  <article class="shell exp-detail">
+    <nav class="exp-breadcrumb" aria-label="Drobečková navigace"><a href="/laborator">← Laboratoř</a><span aria-hidden="true"> / </span><span>{record.id}</span></nav>
+    <div class="exp-detail-hero">
+      <div class="exp-detail-heading">
+        <p class="eyebrow">Laboratorní evidence · {record.id}</p>
+        <h1>{record.title}</h1>
+        <p class="exp-subtitle">{record.english}</p>
+        <div class="exp-detail-badges"><span>{record.status}</span><span>{record.planned ? 'Dosud nepečeno' : `Poslední verze ${record.version}`}</span></div>
+        <p>{record.summary}</p>
+        <a class="exp-source-link" href={record.source} target="_blank" rel="noopener noreferrer">Úplný originální laboratorní záznam na GitHubu ↗</a>
+      </div>
+      {record.photoBase && record.photos?.length ? (
+        <figure class="exp-detail-cover">
+          <img src={record.photoBase + 'product.webp'} alt={`Fotografie skutečného koláče ${record.id} – ${record.title}`} />
+          <figcaption>SKUTEČNÁ FOTODOKUMENTACE / {record.version}</figcaption>
+        </figure>
+      ) : (
+        <div class="exp-detail-empty" aria-label={record.planned ? 'Experiment je dosud plánovaný a neexistuje fotografie hotového koláče' : 'Fotodokumentace tohoto experimentu zatím na webu není'}>
+          <span aria-hidden="true">⚗</span>
+          <strong>{record.planned ? 'EXPERIMENT PLÁNOVÁN' : 'FOTODOKUMENTACE PŘIPRAVUJEME'}</strong>
+          <p>{record.planned ? 'První pokus ještě neproběhl.' : 'Skutečné fotografie doplníme, jakmile budou k dispozici.'}</p>
+        </div>
+      )}
+    </div>
+
+    {record.photoBase && record.photos?.length && (
+      <section class="exp-detail-section" aria-labelledby="gallery-title">
+        <p class="eyebrow">Fotografický protokol</p>
+        <h2 id="gallery-title">Fotodokumentace {record.version}</h2>
+        <div class="exp-photo-grid">
+          {record.photos.map((photo, i) => <figure class="exp-photo">
+            <a href={record.photoBase + photo.file} target="_blank" rel="noopener noreferrer" aria-label={`Otevřít fotografii: ${photo.label}`}>
+              <img src={record.photoBase + photo.file} alt={`${record.id} – ${photo.label}`} loading="lazy" />
+            </a>
+            <figcaption><span class="exp-photo-number">{String(i + 1).padStart(2, '0')}</span><div><strong>{photo.label}</strong></div></figcaption>
+          </figure>)}
+        </div>
+      </section>
+    )}
+
+    <section class="exp-detail-section exp-conclusion" aria-labelledby="overview-title">
+      <p class="eyebrow">{record.planned ? 'Výzkumný návrh' : 'Laboratorní protokol'}</p>
+      <h2 id="overview-title">{record.planned ? 'Co plánujeme ověřit?' : 'Záznam a vyhodnocení'}</h2>
+      <div class="exp-conclusion-grid">
+        <div>
+          <h3>Cíl experimentu</h3>
+          <p>{record.aim}</p>
+        </div>
+        <div>
+          <h3>{record.planned ? 'Stav přípravy' : 'Dosavadní výsledky'}</h3>
+          {record.planned ? <p>Dosud neproběhlo pečení ani ochutnávka. Receptura, fotografie a výsledky zatím neexistují.</p> : (
+            <ul class="exp-result-list">{record.results.map((item) => <li>{item}</li>)}</ul>
+          )}
+        </div>
+        <div>
+          <h3>{record.planned ? 'Předběžný koncept' : 'Další plánovaná verze'}</h3>
+          <p class="exp-next-version">{record.next}</p>
+          <ul class="exp-result-list">{record.nextSteps.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    {record.history?.length && (
+      <section class="exp-detail-section" aria-labelledby="history-title">
+        <p class="eyebrow">Vývojový deník</p>
+        <h2 id="history-title">Historie verzí</h2>
+        <div class="exp-version-list">
+          {record.history.map((item) => <div class="exp-version">
+            <strong>{item.version}</strong>
+            <p>{item.detail}</p>
+          </div>)}
+        </div>
+      </section>
+    )}
+
+    <div class="exp-record-note">
+      <p><strong>{record.planned ? 'Plán, nikoli výsledek.' : 'Zkrácený veřejný protokol.'}</strong> {record.planned ? 'Údaje doplníme až po skutečném pokusu.' : 'Receptury, přesná měření a úplná chronologie jednotlivých verzí jsou dostupné v původním laboratorním zápisu.'} Zatím chybějící údaje nevymýšlíme.</p>
+      <a href={record.source} target="_blank" rel="noopener noreferrer">Otevřít zdrojovou dokumentaci na GitHubu ↗</a>
+    </div>
+    <a class="exp-back-link" href="/laborator">← Zpět do Laboratoře</a>
+  </article>
+</Layout>
