@@ -22,19 +22,18 @@ import { experiments } from '../data/experiments';
             <span class="art-note">FOTODOKUMENTACE · OTEVŘÍT ZÁZNAM ↗</span>
           </a>
         ) : (
-          <div class={`experiment-art ${exp.tone}`} aria-label={exp.plan ? "Plánovaný experiment, dosud nepečeno" : "Zástupná grafika, reálné fotografie budou doplněny"}>
-            <span class="experiment-id">{exp.id}</span><span class="art-center" aria-hidden="true">⚗</span><span class="art-note">{exp.plan ? "PLÁNOVANÝ EXPERIMENT" : "FOTO PŘIPRAVUJEME"}</span>
-          </div>
+          <a class={`experiment-art experiment-placeholder-link ${exp.tone}`} href={exp.href} aria-label={`Otevřít laboratorní záznam ${exp.id}: ${exp.name}`}>
+            <span class="experiment-id">{exp.id}</span><span class="art-center" aria-hidden="true">⚗</span><span class="art-note">{exp.status === 'Plánováno' ? 'PLÁNOVANÝ EXPERIMENT' : 'FOTO PŘIPRAVUJEME'}</span>
+          </a>
         )}
         <div class="experiment-info">
           <p class="experiment-status">{exp.status}</p>
           <h3>{exp.name}</h3>
           <p>{exp.detail}</p>
-          {exp.photo && exp.href && <a class="experiment-record-link" href={exp.href}>Zobrazit laboratorní protokol →</a>}
-          {exp.plan && <a class="experiment-record-link" href={exp.plan} target="_blank" rel="noopener noreferrer">Návrh experimentu na GitHubu ↗</a>}
+          {exp.href && <a class="experiment-record-link" href={exp.href}>{exp.status === 'Plánováno' ? 'Zobrazit plán experimentu' : 'Zobrazit laboratorní protokol'} →</a>}
         </div>
       </article>)}
     </div>
-    <p class="lab-note">Experimenty s doloženou fotodokumentací zobrazujeme se skutečnou fotografií a odkazem na laboratorní protokol. Dosud nepečené projekty jsou označené „Plánováno“; u uskutečněných pokusů bez doplněných fotografií zůstává zástupná grafika. Záznamy budeme postupně rozšiřovat.</p>
+    <p class="lab-note">Každý experiment má svůj vlastní laboratorní záznam. Doložené fotografie zobrazujeme přímo na kartě, chybějící fotografie nahrazuje zástupná grafika. Plánované experimenty výslovně označujeme jako dosud nepečené. Dokumentaci budeme doplňovat postupně.</p>
   </section>
 </Layout>
