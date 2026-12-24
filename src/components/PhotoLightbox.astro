@@ -1,0 +1,38 @@
+<dialog class="photo-lightbox" aria-label="Zvětšená fotografie laboratorního experimentu">
+  <div class="photo-lightbox-inner">
+    <button class="photo-lightbox-close" type="button" aria-label="Zavřít zvětšenou fotografii">×</button>
+    <img class="photo-lightbox-image" alt="" />
+    <p class="photo-lightbox-caption"></p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.photo-lightbox');
+  const image = dialog?.querySelector<HTMLImageElement>('.photo-lightbox-image');
+  const caption = dialog?.querySelector<HTMLElement>('.photo-lightbox-caption');
+  const closeButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-close');
+
+  if (dialog && image && caption && closeButton) {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-photo-lightbox]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const thumbnail = link.querySelector<HTMLImageElement>('img');
+        image.src = link.href;
+        image.alt = thumbnail?.alt ?? 'Fotografie laboratorního experimentu';
+        caption.textContent = thumbnail?.alt ?? '';
+        if (!dialog.open) dialog.showModal();
+        closeButton.focus();
+      });
+    });
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      // Click on the backdrop, not on the photograph or its caption.
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+    });
+  }
+</script>
