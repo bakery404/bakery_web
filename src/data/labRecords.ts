@@ -3,8 +3,7 @@
 export type LabRecord = {
   id: string; title: string; english: string; status: string; version: string;
   next: string; summary: string; aim: string; results: string[]; nextSteps: string[];
-  source: string; planned?: boolean; photoBase?: string;
-  photos?: { file: string; label: string }[];
+  source: string; planned?: boolean;
   history?: { version: string; detail: string }[];
 };
 
@@ -22,15 +21,6 @@ export const labRecords: LabRecord[] = [
       {version:'v3.0', detail:'Dobrá chuť, ale lepivá konzistence.'},
       {version:'v4.0', detail:'Zlepšení, ale hutnost, moučná chuť a slabší borůvky.'},
       {version:'v5.0', detail:'Upečeno 19. 12. 2026; 40 minut, střed přes 75 °C. Borůvky výraznější, lepivost odstraněna.'}
-    ],
-    photoBase:'https://raw.githubusercontent.com/bakery404/bakery_lab/main/experiments/chocolate-blueberry/photos/v5.0/',
-    photos:[
-      {file:'preparation.webp',label:'Před pečením'},
-      {file:'after-25min-145c.webp',label:'Kontrola po 25 minutách'},
-      {file:'after-40min.webp',label:'Po 40 minutách'},
-      {file:'whole-cake.webp',label:'Celý koláč'},
-      {file:'product.webp',label:'Produktová fotografie'},
-      {file:'baked.webp',label:'Další archivní snímek'}
     ],
     source:'https://github.com/bakery404/bakery_lab/blob/main/experiments/chocolate-blueberry/README.md'
   },
