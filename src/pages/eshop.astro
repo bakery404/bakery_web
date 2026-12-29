@@ -49,11 +49,11 @@ const showcaseProducts = [...shopProducts].sort((a, b) => {
           <span class="shop-card-type">{categoryLabels[product.category]}</span>
         </a>
         <div class="shop-card-body">
-          <p class="shop-card-version">{product.latest ? `Poslední upečená verze ${product.latest}` : 'První kolekce · koncept'}</p>
+          <p class="shop-card-version">{product.latest ? `½ koláče · poslední verze ${product.latest}` : 'První kolekce · koncept'}</p>
           <h3><a href={`/eshop/${product.slug}`}>{product.name}</a></h3>
           <p>{product.intro}</p>
           <div class="shop-card-bottom">
-            <div><strong class="shop-card-price">{product.code} Kč</strong><small>HTTP {product.code}</small></div>
+            <div><strong class="shop-card-price">{product.code} Kč</strong><small>{product.category === 'cake' ? 'Za ½ koláče · ' : ''}HTTP {product.code}</small></div>
             <button type="button" class="shop-cart-button" disabled aria-label={`Vložit ${product.name} do košíku — košík není dostupný`} title="Košík není dostupný"><span aria-hidden="true">🛒</span></button>
           </div>
           <small class="shop-card-availability">Katalogový produkt · Nelze objednat</small>
@@ -61,7 +61,7 @@ const showcaseProducts = [...shopProducts].sort((a, b) => {
         </div>
       </article>)}
     </div>
-    <p class="shop-disclaimer">Každý koláč je uveden pouze v poslední skutečně upečené verzi. Další verze a úplný vývoj najdete v Laboratoři. Produktové fotografie merche jsou ilustrační vizualizace.</p>
+    <p class="shop-disclaimer">Koláče jsou vedené jako půlporce (orientačně 250 g podle výchozí navážky před pečením), vždy v poslední skutečně upečené verzi. Fotografie mohou zachycovat celý upečený koláč. Další verze a úplný vývoj najdete v Laboratoři. Produktové fotografie merche jsou ilustrační vizualizace.</p>
   </section>
   <script>
     const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-shop-filter]'));
