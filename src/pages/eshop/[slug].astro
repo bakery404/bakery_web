@@ -50,12 +50,11 @@ const albumPhotos = album?.photos ?? [];
           <label for="gift-box">1. Barva dárkové krabičky</label>
           <select id="gift-box"><option value="light">Světlá · pergamenová</option><option value="dark">Tmavá · #392117</option></select>
           <label for="gift-cake">2. Vybrat koláč</label>
-          <select id="gift-cake">{shopCakes.map((cake) => <option value={cake.slug} data-versions={JSON.stringify(labPhotos[cake.labHref?.match(/exp-\d+$/i)?.[0].toUpperCase() ?? '']?.versions.map((v) => v.version) ?? [cake.latest])}>{cake.name}</option>)}</select>
-          <label for="gift-version">3. Verze koláče</label>
-          <select id="gift-version" aria-label="Upečená verze vybraného koláče"></select>
-          <label for="gift-addon">4. Vybrat doplněk</label>
+          <select id="gift-cake">{shopCakes.map((cake) => <option value={cake.slug} data-latest={cake.latest}>{cake.name} · {cake.latest}</option>)}</select>
+          <p class="shop-selection-note">Používáme vždy poslední upečenou verzi vybraného koláče.</p>
+          <label for="gift-addon">3. Vybrat doplněk</label>
           <select id="gift-addon"><option value="hrnek">Hrnek Pekárna 404</option><option value="receptar">Laboratorní receptář 404</option></select>
-          <div id="gift-color-wrap"><label for="gift-color">5. Barva hrnku</label><select id="gift-color"><option value="tmavý #392117">Tmavá · #392117</option><option value="pergamenový #EBD3AA">Pergamenová · #EBD3AA</option></select></div>
+          <div id="gift-color-wrap"><label for="gift-color">4. Barva hrnku</label><select id="gift-color"><option value="tmavý #392117">Tmavá · #392117</option><option value="pergamenový #EBD3AA">Pergamenová · #EBD3AA</option></select></div>
           <p class="shop-media-note">Fotografie ilustrují podobu balení. Vybraný koláč a jeho verzi zobrazujeme v souhrnu.</p>
           <div class="shop-gift-summary" aria-live="polite"><strong>Vaše ukázková sada</strong><p id="gift-summary"></p></div>
         </div>}
@@ -91,23 +90,11 @@ const albumPhotos = album?.photos ?? [];
     }
     const boxInput = document.querySelector<HTMLSelectElement>('#gift-box');
     const cakeInput = document.querySelector<HTMLSelectElement>('#gift-cake');
-    const versionInput = document.querySelector<HTMLSelectElement>('#gift-version');
     const addonInput = document.querySelector<HTMLSelectElement>('#gift-addon');
     const colorInput = document.querySelector<HTMLSelectElement>('#gift-color');
     const colorWrap = document.querySelector<HTMLElement>('#gift-color-wrap');
     const summary = document.querySelector<HTMLElement>('#gift-summary');
-    if (boxInput && cakeInput && versionInput && addonInput && colorInput && colorWrap && summary) {
-      const renderVersions = () => {
-        let versions: string[] = [];
-        try { versions = JSON.parse(cakeInput.selectedOptions[0]?.dataset.versions ?? '[]'); } catch { versions = []; }
-        versionInput.replaceChildren();
-        for (const version of versions.slice().reverse()) {
-          const option = document.createElement('option');
-          option.value = version;
-          option.textContent = version + (version === versions[versions.length-1] ? ' · nejnovější' : '');
-          versionInput.append(option);
-        }
-      };
+    if (boxInput && cakeInput && addonInput && colorInput && colorWrap && summary) {
       const renderGift = () => {
         const cake = cakeInput.selectedOptions[0]?.textContent ?? 'Vybraný koláč';
         const mug = addonInput.value === 'hrnek';
@@ -118,11 +105,9 @@ const albumPhotos = album?.photos ?? [];
           ? (darkBox ? '/shop/gift-set/dark-mug.jpeg' : '/shop/gift-set/light_mug.jpeg')
           : (darkBox ? '/shop/gift-set/dark_notebook.jpeg' : '/shop/gift-set/light_notebook.jpeg');
         updateFeature(src, `Dárkový set Pekárny 404 – ${darkBox ? 'tmavá' : 'světlá'} krabička, ${addon}. Koláč na fotografii je ilustrační.`);
-        summary.textContent = `${darkBox ? 'Tmavá' : 'Světlá'} krabička · ${cake} ${versionInput.value} + ${addon}`;
+        summary.textContent = `${darkBox ? 'Tmavá' : 'Světlá'} krabička · ${cake} + ${addon}`;
       };
-      cakeInput.addEventListener('change', () => { renderVersions(); renderGift(); });
-      [boxInput, versionInput, addonInput, colorInput].forEach((input) => input.addEventListener('change', renderGift));
-      renderVersions();
+      [boxInput, cakeInput, addonInput, colorInput].forEach((input) => input.addEventListener('change', renderGift));
       renderGift();
     }
   </script>
