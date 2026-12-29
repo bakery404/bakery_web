@@ -2,11 +2,14 @@
 import Layout from '../../layouts/BaseLayout.astro';
 import PhotoLightbox from '../../components/PhotoLightbox.astro';
 import { labRecords, type LabRecord } from '../../data/labRecords';
+import { labPhotos, labPhotoUrl, labPreviewUrl } from '../../data/labPhotos';
 
 export function getStaticPaths() {
   return labRecords.map((record) => ({ params: { id: record.id.toLowerCase() }, props: { record } }));
 }
 const { record } = Astro.props as { record: LabRecord };
+const photoCollection = labPhotos[record.id];
+const coverPhoto = labPreviewUrl(record.id);
 ---
 <Layout title={`${record.id} · ${record.title} | Pekárna 404`} current="/laborator" description={`${record.id}: ${record.summary}`}>
   <article class="shell exp-detail">
@@ -20,9 +23,9 @@ const { record } = Astro.props as { record: LabRecord };
         <p>{record.summary}</p>
         <a class="exp-source-link" href={record.source} target="_blank" rel="noopener noreferrer">Úplný originální laboratorní záznam na GitHubu ↗</a>
       </div>
-      {record.photoBase && record.photos?.length ? (
+      {coverPhoto ? (
         <figure class="exp-detail-cover">
-          <img src={record.photoBase + 'product.webp'} alt={`Fotografie skutečného koláče ${record.id} – ${record.title}`} />
+          <img src={coverPhoto} alt={`Fotografie skutečného koláče ${record.id} – ${record.title}, poslední upečená verze ${record.version}`} />
           <figcaption>SKUTEČNÁ FOTODOKUMENTACE / {record.version}</figcaption>
         </figure>
       ) : (
@@ -34,18 +37,25 @@ const { record } = Astro.props as { record: LabRecord };
       )}
     </div>
 
-    {record.photoBase && record.photos?.length && (
+    {photoCollection?.versions.length > 0 && (
       <section class="exp-detail-section" aria-labelledby="gallery-title">
         <p class="eyebrow">Fotografický protokol</p>
-        <h2 id="gallery-title">Fotodokumentace {record.version}</h2>
-        <div class="exp-photo-grid">
-          {record.photos.map((photo, i) => <figure class="exp-photo">
-            <a href={record.photoBase + photo.file} data-photo-lightbox aria-label={`Otevřít fotografii: ${photo.label}`}>
-              <img src={record.photoBase + photo.file} alt={`${record.id} – ${photo.label}`} loading="lazy" />
-            </a>
-            <figcaption><span class="exp-photo-number">{String(i + 1).padStart(2, '0')}</span><div><strong>{photo.label}</strong></div></figcaption>
-          </figure>)}
-        </div>
+        <h2 id="gallery-title">Fotodokumentace experimentu</h2>
+        <p class="exp-gallery-intro">Skutečné fotografie z laboratorního archivu rozdělené podle verzí. Kliknutím zvětšíš snímek; šipkami můžeš procházet všechny fotografie.</p>
+        {photoCollection.versions.map((album) => <div class="exp-version-gallery">
+          <div class="exp-gallery-version-head">
+            <h3>Verze {album.version.slice(1)}</h3>
+            <span>{album.photos.length} {album.photos.length === 1 ? 'fotografie' : album.photos.length >= 2 && album.photos.length <= 4 ? 'fotografie' : 'fotografií'}</span>
+          </div>
+          <div class="exp-photo-grid">
+            {album.photos.map((photo, i) => <figure class="exp-photo">
+              <a href={labPhotoUrl(record.id, album.version, photo.file)} data-photo-lightbox aria-label={`Otevřít ${record.id} ${album.version}: ${photo.label}`}>
+                <img src={labPhotoUrl(record.id, album.version, photo.file)} alt={`${record.id} ${album.version} – ${photo.label}`} loading="lazy" />
+              </a>
+              <figcaption><span class="exp-photo-number">{String(i + 1).padStart(2, '0')}</span><div><strong>{photo.label}</strong></div></figcaption>
+            </figure>)}
+          </div>
+        </div>)}
       </section>
     )}
 
