@@ -338,3 +338,12 @@
 @media(max-width:720px){.shop-card-grid{gap:12px}.shop-toolbar{align-items:flex-start;flex-direction:column}.shop-detail-layout,.shop-detail-lower{grid-template-columns:1fr}.shop-notice{flex-direction:column;align-items:flex-start;gap:7px}.shop-card-body{padding:12px}.shop-card h3{font-size:.91rem}.shop-card-price{font-size:1.15rem}.shop-card-concept{padding:10px}.shop-concept-mark{font-size:3.3rem}.shop-card-type{font-size:.58rem}.shop-detail-layout{margin-top:22px}}
 @media(max-width:410px){.shop-card-grid{grid-template-columns:1fr}.shop-detail-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.shop-card-image img{transition:none}}
+
+/* Gift-set gallery: show all four illustrative compositions at a glance. */
+.shop-visual-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 11px}
+.shop-visual-label strong{font-size:.87rem;color:#f0cba6}
+.shop-visual-label span{font-size:.71rem;color:#c5a58b}
+.shop-detail-media:has(.shop-visual-label) .shop-detail-thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.shop-detail-media:has(.shop-visual-label) .shop-detail-thumbs a{aspect-ratio:4/3}
+.shop-detail-media:has(.shop-visual-label) .shop-detail-thumbs img{object-fit:cover}
+.shop-detail-media:has(.shop-visual-label) .shop-detail-thumbs a:focus-visible{outline:2px solid #e8a267;outline-offset:3px}
