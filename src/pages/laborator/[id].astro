@@ -41,7 +41,6 @@ const coverPhoto = labPreviewUrl(record.id);
       <section class="exp-detail-section" aria-labelledby="gallery-title">
         <p class="eyebrow">Fotografický protokol</p>
         <h2 id="gallery-title">Fotodokumentace experimentu</h2>
-        <p class="exp-gallery-intro">Každá verze má jeden náhled. Kliknutím otevřeš její kompletní galerii a šipkami procházíš pouze fotografie vybrané verze.</p>
         <div class="exp-album-grid">
           {photoCollection.versions.map((album) => {
             const preferred = album.photos.find((photo) => photo.file === (photoCollection.preview.split('/')[0] === album.version ? photoCollection.preview.split('/').slice(1).join('/') : ''));
