@@ -7,7 +7,6 @@ import { shopProducts, categoryLabels } from '../data/shop';
     <p class="eyebrow">Obchodní oddělení / Stable Release Not Found</p>
     <h1>E-shop</h1>
     <p>Koláče z naší Laboratoře a první kolekce firemních předmětů. Vážně míněný katalog experimentů, pro který zatím nebylo schváleno zprovoznění pokladny.</p>
-    <div class="shop-notice"><strong>OBJEDNÁVKY NEDOSTUPNÉ</strong><span>Jde o neprodejní katalog. Ceny jsou stylizované HTTP kódy, košík i platby jsou neaktivní.</span></div>
   </section>
   <section class="shell shop-catalog" aria-labelledby="shop-heading">
     <div class="section-heading">
@@ -38,11 +37,12 @@ import { shopProducts, categoryLabels } from '../data/shop';
             <div><strong class="shop-card-price">{product.code} Kč</strong><small>HTTP {product.code}</small></div>
             <button type="button" class="shop-cart-button" disabled aria-label={`Vložit ${product.name} do košíku — košík není dostupný`} title="Košík není dostupný"><span aria-hidden="true">🛒</span></button>
           </div>
+          <small class="shop-card-availability">Katalogový produkt · Nelze objednat</small>
           <a class="shop-card-detail" href={`/eshop/${product.slug}`}>Detail produktu <span aria-hidden="true">→</span></a>
         </div>
       </article>)}
     </div>
-    <p class="shop-disclaimer">Každý koláč je uveden pouze v poslední skutečně upečené verzi. Další verze a úplný vývoj najdete v Laboratoři. U merche jsou zobrazeny koncepční náhledy do doby, než doplníme skutečné produktové fotografie. Žádné zde uvedené zboží nelze objednat.</p>
+    <p class="shop-disclaimer">Každý koláč je uveden pouze v poslední skutečně upečené verzi. Další verze a úplný vývoj najdete v Laboratoři. Produktové fotografie merche jsou ilustrační vizualizace.</p>
   </section>
   <script>
     const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-shop-filter]'));
