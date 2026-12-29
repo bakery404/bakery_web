@@ -1,6 +1,25 @@
 ---
 import Layout from '../layouts/BaseLayout.astro';
 import { shopProducts, categoryLabels } from '../data/shop';
+// Pořadí výlohy je nezávislé na kategoriích a datovém katalogu.
+// Koláče a první kolekci merche střídáme, filtry používají kategorii každé karty.
+const showcaseOrder = [
+  'cokoladovo-boruvkovy',
+  'hrnek-404',
+  'honey-lemon',
+  'laboratorni-receptar',
+  'jahodovo-vanilkovy',
+  'darkovy-set',
+  'bananovo-arasidovy',
+  'pomerancovo-mandarinkovy',
+  'darkovy-sek',
+  'jablecno-hruskovy',
+];
+const showcaseProducts = [...shopProducts].sort((a, b) => {
+  const posA = showcaseOrder.indexOf(a.slug);
+  const posB = showcaseOrder.indexOf(b.slug);
+  return (posA === -1 ? Infinity : posA) - (posB === -1 ? Infinity : posB);
+});
 ---
 <Layout title="E-shop | Pekárna 404" current="/eshop" description="Katalog experimentálních koláčů a čtyř produktů první kolekce Pekárny 404. Prodej ani objednávky nejsou dostupné.">
   <section class="shell page-intro shop-intro">
@@ -23,7 +42,7 @@ import { shopProducts, categoryLabels } from '../data/shop';
       <div class="shop-cart-disabled" aria-label="Košík není dostupný"><span aria-hidden="true">🛒</span> Košík <span>0</span></div>
     </div>
     <div class="shop-card-grid">
-      {shopProducts.map((product) => <article class="shop-card" data-shop-category={product.category}>
+      {showcaseProducts.map((product) => <article class="shop-card" data-shop-category={product.category}>
         <a class="shop-card-image" href={`/eshop/${product.slug}`} aria-label={`Detail produktu: ${product.name}`}>
           {product.photo ? <img src={product.photo} loading="lazy" alt={`Fotografie poslední upečené verze: ${product.name}`} /> :
             <div class="shop-card-concept" aria-label="Připravujeme produktové fotografie"><span class="shop-concept-mark" aria-hidden="true">{product.icon}</span><span class="shop-concept-brand">PEKÁRNA 404</span><small>PRODUKTOVÝ KONCEPT</small></div>}
