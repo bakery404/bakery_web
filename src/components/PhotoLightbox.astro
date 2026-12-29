@@ -8,6 +8,7 @@
     </div>
     <p class="photo-lightbox-caption" aria-live="polite"></p>
     <p class="photo-lightbox-count" aria-live="polite"></p>
+    <button class="photo-lightbox-next-version" type="button" hidden></button>
   </div>
 </dialog>
 
@@ -19,12 +20,16 @@
   const closeButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-close');
   const prevButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-prev');
   const nextButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-next');
+  const nextVersionButton = dialog?.querySelector<HTMLButtonElement>('.photo-lightbox-next-version');
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-photo-lightbox]'));
+  // Pořadí galerií odpovídá pořadí verzí na stránce.
+  const groups = [...new Set(links.map((link) => link.dataset.photoGallery).filter((group): group is string => Boolean(group)))];
+  let nextGroup: string | null = null;
   let currentIndex = 0;
   let activeLinks: HTMLAnchorElement[] = links;
   let previousFocus: HTMLElement | null = null;
 
-  if (dialog && image && caption && count && closeButton && prevButton && nextButton && activeLinks.length) {
+  if (dialog && image && caption && count && closeButton && prevButton && nextButton && nextVersionButton && activeLinks.length) {
     const showPhoto = (index: number) => {
       currentIndex = (index + activeLinks.length) % activeLinks.length;
       const link = activeLinks[currentIndex];
@@ -35,6 +40,16 @@
       count.textContent = `${currentIndex + 1} / ${activeLinks.length}`;
       prevButton.hidden = activeLinks.length <= 1;
       nextButton.hidden = activeLinks.length <= 1;
+
+      const group = link.dataset.photoGallery;
+      const groupIndex = group ? groups.indexOf(group) : -1;
+      nextGroup = groupIndex >= 0 && groupIndex < groups.length - 1 ? groups[groupIndex + 1] : null;
+      const lastPhoto = currentIndex === activeLinks.length - 1;
+      nextVersionButton.hidden = !lastPhoto || !nextGroup;
+      if (nextGroup && lastPhoto) {
+        const version = nextGroup.match(/v(\\d+\\.\\d+)$/)?.[1];
+        nextVersionButton.textContent = version ? `Přejít na verzi ${version} →` : 'Přejít na další verzi →';
+      }
     };
 
     links.forEach((link) => {
@@ -53,6 +68,14 @@
     prevButton.addEventListener('click', () => showPhoto(currentIndex - 1));
     nextButton.addEventListener('click', () => showPhoto(currentIndex + 1));
     closeButton.addEventListener('click', () => dialog.close());
+    nextVersionButton.addEventListener('click', () => {
+      if (!nextGroup) return;
+      const group = nextGroup;
+      const gallery = links.filter((link) => link.dataset.photoGallery === group);
+      if (!gallery.length) return;
+      activeLinks = gallery;
+      showPhoto(0);
+    });
 
     // The left and right quarter of the photograph are also navigation targets.
     image.addEventListener('click', (event) => {
