@@ -68,7 +68,7 @@ export const shopProducts: ShopProduct[] = [
     slug:'laboratorni-receptar',name:'Laboratorní receptář 404',category:'merch',intro:'Vlastní recepty. Vlastní experimenty. Vlastní poznámky.',
     description:'Osobní laboratorní deník pro zapisování vlastních receptů: ingrediencí, gramáží, postupů, teplot, času, chuti, textury a plánovaných změn. Nejde o hotovou kuchařku s recepty Pekárny 404.',
     code:422,status:'Unprocessable Content',codeExplanation:'HTTP 422 — server požadavku rozumí, ale nedokáže zpracovat jeho obsah.',
-    photo:'/shop/notebook/cover.jpeg',gallery:[{src:'/shop/notebook/cover.jpeg',label:'Obálka laboratorního receptáře'},{src:'/shop/notebook/inside.jpeg',label:'Vnitřní stránky receptáře'}],icon:'📖',specs:['Zamýšlený formát: 20 × 15 cm','Formuláře pro vlastní recepty','Design kožené obálky a pergamenových stránek','Počet stran a provedení zatím neurčeny'],
+    photo:'/shop/notebook/cover.jpeg',gallery:[{src:'/shop/notebook/cover.jpeg',label:'Obálka laboratorního receptáře'},{src:'/shop/notebook/inside.jpeg',label:'Vnitřní stránky receptáře'}],icon:'📖',specs:['Formát: 20 × 15 cm','Formuláře pro vlastní recepty','Design kožené obálky a pergamenových stránek','Počet stran a provedení zatím neurčeny'],
     agent:'Prázdná stránka je dosud jediným výsledkem, který splnil všechny interní normy.'
   },
   {
