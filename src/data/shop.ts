@@ -61,7 +61,7 @@ export const shopProducts: ShopProduct[] = [
     slug:'hrnek-404',name:'Hrnek Pekárna 404',category:'merch',intro:'Laboratorní hrnek ve dvou barvách.',
     description:'Keramický hrnek s měděným motivem našeho ozubeného loga. Navržen v tmavé a pergamenové variantě. Na webu jsou dvě vizualizace barevných variant; nejde o fotografie vyrobeného předmětu.',
     code:418,status:"I'm a teapot",codeExplanation:"HTTP 418 — žertovný kód „I'm a teapot“: server je konvice a odmítá připravovat kávu.",
-    photo:'/shop/mug/dark_mug.jpeg',gallery:[{src:'/shop/mug/dark_mug.jpeg',label:'Tmavá varianta'},{src:'/shop/mug/light_mug.jpeg',label:'Pergamenová varianta'}],icon:'☕',specs:['Zamýšlený objem: 340 ml','Šířka: 9 cm · výška: 7,7 cm (údaje vybraného hrnku)','Tmavé dřevo #392117','Pergamen #EBD3AA','Vizuální koncept; výroba nepotvrzena'],
+    photo:'/shop/mug/dark_mug.jpeg',gallery:[{src:'/shop/mug/dark_mug.jpeg',label:'Tmavá varianta'},{src:'/shop/mug/light_mug.jpeg',label:'Pergamenová varianta'}],icon:'☕',specs:['Objem: 340 ml','Šířka: 9 cm · výška: 7,7 cm','Tmavé dřevo #392117','Pergamen #EBD3AA','Vizuální koncept; výroba nepotvrzena'],
     agent:'Oddělení nápojů nadále odmítá rozhodnout, zda se jedná o nádobu na kávu, nebo čaj.'
   },
   {
@@ -73,9 +73,9 @@ export const shopProducts: ShopProduct[] = [
   },
   {
     slug:'darkovy-set',name:'Dárkový set Pekárny 404',category:'gift',intro:'Vyberte koláč a k němu hrnek, nebo receptář.',
-    description:'Dárková sada v laboratorním stylu: jeden vybraný experimentální koláč a jeden doplněk. Jako doplněk lze zvolit výhradně hrnek, nebo laboratorní receptář. Samostatně lze vybrat světlou nebo tmavou krabičku a při výběru hrnku také jeho barvu. Konfigurátor slouží pouze k ukázce; koláč na fotografii je ilustrační.',
+    description:'Dárková sada v laboratorním stylu: jeden vybraný experimentální koláč a jeden doplněk. Jako doplněk lze zvolit výhradně hrnek, nebo laboratorní receptář. Samostatně lze vybrat světlou nebo tmavou krabičku a při výběru hrnku také jeho barvu. V setu je vždy poslední upečená verze zvoleného koláče. Konfigurátor slouží pouze k ukázce; koláč na fotografii je ilustrační.',
     code:409,status:'Conflict',codeExplanation:'HTTP 409 — požadavek je v konfliktu s aktuálním stavem cílového zdroje.',
-    photo:'/shop/gift-set/light_mug.jpeg',gallery:[{src:'/shop/gift-set/light_mug.jpeg',label:'Světlá krabice s hrnkem'},{src:'/shop/gift-set/dark-mug.jpeg',label:'Tmavá krabice s hrnkem'},{src:'/shop/gift-set/light_notebook.jpeg',label:'Světlá krabice s receptářem'},{src:'/shop/gift-set/dark_notebook.jpeg',label:'Tmavá krabice s receptářem'}],icon:'🎁',choices:true,specs:['1 koláč (poslední upečená verze)','1 doplněk: hrnek / laboratorní receptář','Světlá nebo tmavá dárková krabička','U hrnku dvě barevné varianty','Koláč na fotografii pouze ilustrační','Pouze ilustrační konfigurátor; bez objednávky'],
+    photo:'/shop/gift-set/light_mug.jpeg',gallery:[{src:'/shop/gift-set/light_mug.jpeg',label:'Světlá krabice s hrnkem'},{src:'/shop/gift-set/dark-mug.jpeg',label:'Tmavá krabice s hrnkem'},{src:'/shop/gift-set/light_notebook.jpeg',label:'Světlá krabice s receptářem'},{src:'/shop/gift-set/dark_notebook.jpeg',label:'Tmavá krabice s receptářem'}],icon:'🎁',choices:true,specs:['1 koláč (vždy poslední upečená verze)','1 doplněk: hrnek / laboratorní receptář','Světlá nebo tmavá dárková krabička','U hrnku dvě barevné varianty','Koláč na fotografii pouze ilustrační','Pouze ilustrační konfigurátor; bez objednávky'],
     agent:'Obchodní oddělení potvrzuje, že systém bez objednávek dosud nezaznamenal jedinou reklamaci.'
   },
   {
