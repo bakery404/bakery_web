@@ -2,7 +2,7 @@ import { labPreviewUrl } from './labPhotos';
 
 export const experiments = [
   { id: 'EXP-001', name: 'Čokoládovo-borůvkový', detail: 'Proteinový koláč · v1.0–v5.0 upečeny · další vývoj', status: 'Experimental', tone: 'blueberry', photo: labPreviewUrl('EXP-001'), href: '/laborator/exp-001' },
-  { id: 'EXP-002', name: 'Honey Lemon', detail: 'Citronová řada · naposledy testována v4.0 · v5.0 plánována', status: 'Experimental', tone: 'lemon', photo: labPreviewUrl('EXP-002'), href: '/laborator/exp-002' },
+  { id: 'EXP-002', name: 'Medovo-citronový', detail: 'Citronová řada · naposledy testována v4.0 · v5.0 plánována', status: 'Experimental', tone: 'lemon', photo: labPreviewUrl('EXP-002'), href: '/laborator/exp-002' },
   { id: 'EXP-003', name: 'Jahodovo-vanilkový', detail: 'Verze 2.0 chuťově 10/10 · struktura ve vývoji', status: 'Experimental', tone: 'strawberry', photo: labPreviewUrl('EXP-003'), href: '/laborator/exp-003' },
   { id: 'EXP-004', name: 'Banánovo-arašídový', detail: 'Dvě upečené verze · ladění banánové chuti', status: 'Experimental', tone: 'peanut', photo: labPreviewUrl('EXP-004'), href: '/laborator/exp-004' },
   { id: 'EXP-005', name: 'Pomerančovo-mandarinkový', detail: 'Krupicový experiment · v1.0 a v2.0 upečeny, obě chuťově neúspěšné', status: 'Experimental', tone: 'orange', photo: labPreviewUrl('EXP-005'), href: '/laborator/exp-005' },
