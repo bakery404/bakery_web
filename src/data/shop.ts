@@ -18,7 +18,7 @@ export const shopProducts: ShopProduct[] = [
     agent:'Pět iterací prokázalo, že výsledný koláč lze opakovaně nalézt. Stabilní vydání zatím nalezeno nebylo.'
   },
   {
-    slug:'honey-lemon',name:'Honey Lemon',category:'cake',intro:'Medovo-citronový laboratorní experiment.',
+    slug:'honey-lemon',name:'Medovo-citronový',category:'cake',intro:'Medovo-citronový laboratorní experiment.',
     description:'Citronový koláč s medem, ovesnou moukou a skyrem. Verze v4.0 přinesla lepší strukturu, citronová chuť ale ještě není tak výrazná, jak by si laboratoř přála.',
     code:202,status:'Accepted',codeExplanation:'HTTP 202 — požadavek byl přijat, ale jeho zpracování nemusí být dokončeno.',
     photo:labPreviewUrl('EXP-002'),icon:'🍋',latest:'v4.0',labHref:'/laborator/exp-002',
