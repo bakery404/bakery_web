@@ -22,10 +22,11 @@ const albumPhotos = album?.photos ?? [];
         {album && albumPhotos.length > 1 && <div class="shop-detail-thumbs">
           {albumPhotos.map((photo) => <a href={labPhotoUrl(labId!,album.version,photo.file)} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} ${album.version} – ${photo.label}`} aria-label={`Fotografie: ${photo.label}`}><img loading="lazy" src={labPhotoUrl(labId!,album.version,photo.file)} alt={`${product.name}: ${photo.label}`} /></a>)}
         </div>}
-        {product.gallery?.length && <div class="shop-detail-thumbs">
+        {product.choices && <div class="shop-visual-label"><strong>Galerie čtyř variant balení</strong><span>Ilustrační fotografie · vyberte si vlastní konfiguraci níže</span></div>}
+        {product.gallery?.length && <div class="shop-detail-thumbs" aria-label="Fotografie variant produktu">
           {product.gallery.map((photo) => <a href={photo.src} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} – ${photo.label} (grafický koncept)`} aria-label={photo.label}><img loading="lazy" src={photo.src} alt={photo.label} /></a>)}
         </div>}
-        {product.category !== 'cake' && <p class="shop-media-note">Grafické vizualizace produktů. Vybraná konfigurace dárkového setu může obsahovat jiný koláč než na ilustrační fotografii.</p>}
+        {product.category !== 'cake' && <p class="shop-media-note">{product.choices ? 'Všechny čtyři fotografie jsou ilustrační. Ukazují kombinace barev krabičky a hrnku nebo receptáře, nikoli každou verzi koláče. Vaše volby se zobrazují v konfigurátoru.' : 'Grafické vizualizace produktů; skutečné provedení zatím nepotvrzeno.'}</p>}
       </div>
       <div class="shop-detail-copy">
         <p class="eyebrow">{categoryLabels[product.category]} · {product.latest ? `Poslední upečená verze ${product.latest}` : 'První kolekce'}</p>
@@ -49,13 +50,13 @@ const albumPhotos = album?.photos ?? [];
           <label for="gift-box">1. Barva dárkové krabičky</label>
           <select id="gift-box"><option value="light">Světlá · pergamenová</option><option value="dark">Tmavá · #392117</option></select>
           <label for="gift-cake">2. Vybrat koláč</label>
-          <select id="gift-cake">{shopCakes.map((cake) => <option value={cake.slug} data-versions={JSON.stringify(labPhotos[cake.labHref?.match(/exp-\\d+$/i)?.[0].toUpperCase() ?? '']?.versions.map((v) => v.version) ?? [cake.latest])}>{cake.name}</option>)}</select>
+          <select id="gift-cake">{shopCakes.map((cake) => <option value={cake.slug} data-versions={JSON.stringify(labPhotos[cake.labHref?.match(/exp-\d+$/i)?.[0].toUpperCase() ?? '']?.versions.map((v) => v.version) ?? [cake.latest])}>{cake.name}</option>)}</select>
           <label for="gift-version">3. Verze koláče</label>
           <select id="gift-version" aria-label="Upečená verze vybraného koláče"></select>
           <label for="gift-addon">4. Vybrat doplněk</label>
           <select id="gift-addon"><option value="hrnek">Hrnek Pekárna 404</option><option value="receptar">Laboratorní receptář 404</option></select>
           <div id="gift-color-wrap"><label for="gift-color">5. Barva hrnku</label><select id="gift-color"><option value="tmavý #392117">Tmavá · #392117</option><option value="pergamenový #EBD3AA">Pergamenová · #EBD3AA</option></select></div>
-          <p class="shop-media-note">Fotografie jsou pouze ukázkou variant balení s jahodovým koláčem. Vybraný druh koláče zobrazujeme v souhrnu, nikoli výměnou fotografie.</p>
+          <p class="shop-media-note">Fotografie ilustrují podobu balení. Vybraný koláč a jeho verzi zobrazujeme v souhrnu.</p>
           <div class="shop-gift-summary" aria-live="polite"><strong>Vaše ukázková sada</strong><p id="gift-summary"></p></div>
         </div>}
         <button type="button" class="shop-detail-cart" disabled title="Objednávky ani košík nejsou dostupné"><span aria-hidden="true">🛒</span> Vložit do košíku</button>
