@@ -41,21 +41,32 @@ const coverPhoto = labPreviewUrl(record.id);
       <section class="exp-detail-section" aria-labelledby="gallery-title">
         <p class="eyebrow">Fotografický protokol</p>
         <h2 id="gallery-title">Fotodokumentace experimentu</h2>
-        <p class="exp-gallery-intro">Skutečné fotografie z laboratorního archivu rozdělené podle verzí. Kliknutím zvětšíš snímek; šipkami můžeš procházet všechny fotografie.</p>
-        {photoCollection.versions.map((album) => <div class="exp-version-gallery">
-          <div class="exp-gallery-version-head">
-            <h3>Verze {album.version.slice(1)}</h3>
-            <span>{album.photos.length} {album.photos.length === 1 ? 'fotografie' : album.photos.length >= 2 && album.photos.length <= 4 ? 'fotografie' : 'fotografií'}</span>
-          </div>
-          <div class="exp-photo-grid">
-            {album.photos.map((photo, i) => <figure class="exp-photo">
-              <a href={labPhotoUrl(record.id, album.version, photo.file)} data-photo-lightbox aria-label={`Otevřít ${record.id} ${album.version}: ${photo.label}`}>
-                <img src={labPhotoUrl(record.id, album.version, photo.file)} alt={`${record.id} ${album.version} – ${photo.label}`} loading="lazy" />
-              </a>
-              <figcaption><span class="exp-photo-number">{String(i + 1).padStart(2, '0')}</span><div><strong>{photo.label}</strong></div></figcaption>
-            </figure>)}
-          </div>
-        </div>)}
+        <p class="exp-gallery-intro">Každá verze má jeden náhled. Kliknutím otevřeš její kompletní galerii a šipkami procházíš pouze fotografie vybrané verze.</p>
+        <div class="exp-album-grid">
+          {photoCollection.versions.map((album) => {
+            const preferred = album.photos.find((photo) => photo.file === (photoCollection.preview.split('/')[0] === album.version ? photoCollection.preview.split('/').slice(1).join('/') : ''));
+            const cover = preferred ?? album.photos.find((photo) =>
+              !/^(?:prebake|prebaked|baked_|after-|preparation)/i.test(photo.file) &&
+              !/_\\d+(?:min|_min)/i.test(photo.file)
+            ) ?? album.photos[0];
+            return <div class="exp-album">
+              <div class="exp-gallery-version-head">
+                <h3>Verze {album.version.slice(1)}</h3>
+                <span>{album.photos.length} {album.photos.length >= 2 && album.photos.length <= 4 ? 'fotografie' : album.photos.length === 1 ? 'fotografie' : 'fotografií'}</span>
+              </div>
+              <div class="exp-album-media">
+                {album.photos.map((photo) => photo.file === cover.file ? (
+                  <a class="exp-album-cover" href={labPhotoUrl(record.id, album.version, photo.file)} data-photo-lightbox data-photo-gallery={`${record.id}-${album.version}`} data-photo-alt={`${record.id} ${album.version} – ${photo.label}`} aria-label={`Prohlédnout fotografie ${record.id}, verze ${album.version.slice(1)}`}>
+                    <img src={labPhotoUrl(record.id, album.version, photo.file)} alt={`${record.id} ${album.version} – ${photo.label}`} loading="lazy" />
+                    <span class="exp-album-open">Prohlédnout galerii <span aria-hidden="true">↗</span></span>
+                  </a>
+                ) : (
+                  <a hidden href={labPhotoUrl(record.id, album.version, photo.file)} data-photo-lightbox data-photo-gallery={`${record.id}-${album.version}`} data-photo-alt={`${record.id} ${album.version} – ${photo.label}`} tabindex="-1" aria-hidden="true"></a>
+                ))}
+              </div>
+            </div>;
+          })}
+        </div>
       </section>
     )}
 
