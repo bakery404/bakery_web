@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/BaseLayout.astro';
 import { shopProducts, categoryLabels } from '../data/shop';
+import { shopCakePhotos } from '../data/labPhotos';
 // Pořadí výlohy je nezávislé na kategoriích a datovém katalogu.
 // Koláče a první kolekci merche střídáme, filtry používají kategorii každé karty.
 const showcaseOrder = [
@@ -47,6 +48,7 @@ const showcaseProducts = [...shopProducts].sort((a, b) => {
           {product.photo ? <img src={product.photo} loading="lazy" alt={`Fotografie poslední upečené verze: ${product.name}`} /> :
             <div class="shop-card-concept" aria-label="Připravujeme produktové fotografie"><span class="shop-concept-mark" aria-hidden="true">{product.icon}</span><span class="shop-concept-brand">PEKÁRNA 404</span><small>PRODUKTOVÝ KONCEPT</small></div>}
           <span class="shop-card-type">{categoryLabels[product.category]}</span>
+          {product.category === 'cake' && <span class="shop-photo-kind">{shopCakePhotos(product.labHref?.match(/exp-\d+$/i)?.[0].toUpperCase() ?? '').product.length ? 'Produktové foto' : 'Dokumentační foto'}</span>}
         </a>
         <div class="shop-card-body">
           <p class="shop-card-version">{product.latest ? `½ koláče · poslední verze ${product.latest}` : 'První kolekce · koncept'}</p>
