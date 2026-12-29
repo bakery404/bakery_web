@@ -2,25 +2,41 @@
 import Layout from '../../layouts/BaseLayout.astro';
 import PhotoLightbox from '../../components/PhotoLightbox.astro';
 import { shopProducts, shopCakes, categoryLabels, type ShopProduct } from '../../data/shop';
-import { labPhotos, labPhotoUrl } from '../../data/labPhotos';
+import { shopCakePhotos } from '../../data/labPhotos';
 export function getStaticPaths() {
   return shopProducts.map((product) => ({params:{slug:product.slug},props:{product}}));
 }
 const {product} = Astro.props as {product:ShopProduct};
 const labId = product.labHref?.match(/exp-\d+$/i)?.[0].toUpperCase();
-const photoCollection = labId ? labPhotos[labId] : undefined;
-const album = photoCollection?.versions.at(-1);
-const albumPhotos = album?.photos ?? [];
+const cakePhotos = labId ? shopCakePhotos(labId) : {product: [], documentary: []};
+const hasProductPhoto = cakePhotos.product.length > 0;
+const mainPhotoLabel = product.category === 'cake' && !hasProductPhoto
+  ? 'Dokumentační záběr (produktová fotografie zatím chybí)'
+  : (product.category === 'cake' ? 'Produktová fotografie' : 'Vizualizace produktu');
 ---
 <Layout title={`${product.name} | E-shop Pekárny 404`} current="/eshop" description={product.intro}>
   <article class="shell shop-detail">
     <nav class="exp-breadcrumb" aria-label="Drobečková navigace"><a href="/eshop">← E-shop</a><span> / </span><span>{product.name}</span></nav>
     <div class="shop-detail-layout">
       <div class="shop-detail-media">
-        {product.photo ? <a id="shop-feature-link" href={product.photo} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} – ${product.latest ?? 'vizualizace produktu'}`} aria-label="Zvětšit fotografii produktu"><img id="shop-feature-image" class="shop-detail-primary" src={product.photo} alt={`${product.name}: ${product.latest ? 'poslední upečená verze '+product.latest : 'vizualizace produktu'}`} /></a> :
+        {product.photo ? <a id="shop-feature-link" href={product.photo} data-photo-lightbox data-photo-gallery={product.category === 'cake' && !hasProductPhoto ? 'shop-documentary' : 'shop-product'} data-photo-alt={`${product.name} – ${mainPhotoLabel}`} aria-label="Zvětšit fotografii produktu"><img id="shop-feature-image" class="shop-detail-primary" src={product.photo} alt={`${product.name}: ${product.latest ? 'poslední upečená verze '+product.latest : 'vizualizace produktu'}`} /></a> :
           <div class="shop-detail-concept"><span aria-hidden="true">{product.icon}</span><strong>PEKÁRNA 404</strong><small>VIZUALIZACE PRODUKTU PŘIPRAVUJEME</small></div>}
-        {album && albumPhotos.length > 1 && <div class="shop-detail-thumbs">
-          {albumPhotos.map((photo) => <a href={labPhotoUrl(labId!,album.version,photo.file)} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} ${album.version} – ${photo.label}`} aria-label={`Fotografie: ${photo.label}`}><img loading="lazy" src={labPhotoUrl(labId!,album.version,photo.file)} alt={`${product.name}: ${photo.label}`} /></a>)}
+        {product.category === 'cake' && <div class="shop-cake-photo-sections">
+          <div class="shop-photo-heading">
+            <strong>Produktové fotografie</strong>
+            <span>{hasProductPhoto ? 'Reprezentativní fotografie koláče' : 'Zatím nepořízeny'}</span>
+          </div>
+          {hasProductPhoto ?
+            <div class="shop-detail-thumbs" aria-label="Produktové fotografie koláče">
+              {cakePhotos.product.map((photo) => <a href={photo.src} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} – ${photo.label}`} aria-label={photo.label}><img loading="lazy" src={photo.src} alt={photo.label} /></a>)}
+            </div>
+            : <p class="shop-media-note">Pro tuto verzi zatím nemáme samostatnou produktovou fotografii. Hlavní snímek je dokumentační záběr z Laboratoře.</p>}
+          {cakePhotos.documentary.length > 0 && <details class="shop-documentary" open>
+            <summary>Dokumentární fotografie <span>({cakePhotos.documentary.length}) · průběh experimentu</span></summary>
+            <div class="shop-detail-thumbs" aria-label="Dokumentární fotografie poslední verze koláče">
+              {cakePhotos.documentary.map((photo) => <a href={photo.src} data-photo-lightbox data-photo-gallery="shop-documentary" data-photo-alt={`${product.name} – dokumentace: ${photo.label}`} aria-label={`Dokumentace: ${photo.label}`}><img loading="lazy" src={photo.src} alt={photo.label} /></a>)}
+            </div>
+          </details>}
         </div>}
         {product.choices && <div class="shop-visual-label"><strong>Galerie čtyř variant balení</strong><span>Ilustrační fotografie · vyberte si vlastní konfiguraci níže</span></div>}
         {product.gallery?.length && <div class="shop-detail-thumbs" aria-label="Fotografie variant produktu">
