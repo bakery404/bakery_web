@@ -1,42 +1,138 @@
 ---
 import Layout from '../layouts/BaseLayout.astro';
+import { currentEdition, archivedIssues } from '../data/timesIssues';
+const availableYears = [...new Set(archivedIssues.map((issue) => issue.published.slice(0, 4)))].sort((a,b) => b.localeCompare(a));
+const months = ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
 ---
-<Layout title="404 TIMES | Pekárna 404" current="/404-times" description="404 TIMES — redakce Pekárny 404. Pátráme po pravdě. Občas ji sníme.">
-  <section class="shell page-intro">
+<Layout title="404 TIMES | Pekárna 404" current="/404-times" description="404 TIMES — aktuální redakční vydání, zprávy z X a archiv novin Pekárny 404.">
+  <section class="shell page-intro times-page-intro">
     <p class="eyebrow">Nezávislé zpravodajství / Pekárna 404</p>
     <h1>404 TIMES</h1>
-    <p>Pátráme po pravdě. Občas ji sníme. Zprávy z laboratoře, rozhovory, recenze, investigace a postupně také archiv vydání napříč různými obdobími.</p>
+    <p>Pátráme po pravdě. Občas ji sníme. Titulní vydání, zprávy redakce a archiv novin z různých období.</p>
   </section>
-  <section class="shell" aria-labelledby="front-heading">
-    <div class="section-heading"><div><p class="eyebrow">Na titulní straně</p><h2 id="front-heading">Aktuální vydání</h2></div><span class="issue-label">REDAKČNÍ PROVOZ / 2026</span></div>
-    <div class="home-news-grid">
-      <div class="newspaper-preview">
+
+  <section class="shell times-front" aria-label="Aktuální číslo a zprávy z X">
+    <article class="times-current" aria-labelledby="times-current-title">
+      <div class="times-panel-heading"><span class="eyebrow">01 / Titulní strana</span><span class="times-panel-status">AKTUÁLNÍ ČÍSLO</span></div>
+      <div class="newspaper-preview times-front-paper">
         <div class="paper-masthead paper-masthead--modern">
-          <img class="paper-masthead-logo" src="/brand/Logo-404-TIMES-dark.svg" width="2148" height="820" alt="404 TIMES — Pekárna 404. Pátráme po pravdě. Občas ji sníme." onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+          <img class="paper-masthead-logo" src="/brand/Logo-404-TIMES-dark.svg" width="2148" height="820" alt="404 TIMES — Pátráme po pravdě. Občas ji sníme." onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
           <span class="paper-masthead-fallback" hidden>404 TIMES</span>
         </div>
-        <div class="paper-meta">PEKÁRNA 404 · REDAKČNÍ VYDÁNÍ · 2026</div>
-        <h2 class="paper-headline">Nová éra Pekárny 404 právě začíná.</h2>
-        <p class="paper-copy">Redakce zahájila zpravodajství. Agent 404 ve vlastním prohlášení uvedl, že nová éra vůbec nezačíná — podle něj už dávno probíhá.</p>
-        <p class="paper-copy">První redakční zprávy si zatím můžete přečíst přímo na <a href="https://www.threads.com/@bakery.404" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Threads 404 TIMES ↗</a>.</p>
+        <div class="paper-meta">PEKÁRNA 404 · {currentEdition.label.toUpperCase()}</div>
+        <h2 class="paper-headline" id="times-current-title">{currentEdition.title}</h2>
+        <p class="paper-copy">{currentEdition.lead}</p>
+        <p class="paper-copy">První redakční zprávy najdete také na <a href="https://www.threads.com/@bakery.404" target="_blank" rel="noopener noreferrer" class="times-paper-link">Threads 404 TIMES ↗</a>.</p>
+        <span class="times-print-sign">REDAKCE 404 · STABLE RELEASE NOT FOUND</span>
       </div>
-      <div class="home-small-news">
-        <article class="page-card"><p class="eyebrow">BREAKING NEWS</p><h3>Redakce přijala první elektronickou zprávu.</h3><p>Poštovní oddělení začalo přijímat zprávy. Agent 404 prohlásil, že obsah testovacího e-mailu znal před jeho odesláním.</p><span class="card-action">ZPRÁVA Z LABORATORNÍHO PROVOZU</span></article>
-        <article class="page-card"><p class="eyebrow">Archiv vydání</p><h3>Historické titulní strany připravujeme.</h3><p>Budoucí archiv zobrazí pouze skutečně vytvořená vydání — například 1/1942 nebo 4/2025, až je redakce nalezne.</p></article>
+    </article>
+    <aside class="times-social" aria-labelledby="times-social-title">
+      <div class="times-panel-heading"><span class="eyebrow">02 / Zprávy redakce</span><span class="times-panel-status">SÍŤ X</span></div>
+      <div class="times-x-panel">
+        <div class="times-x-header">
+          <div class="times-x-identity"><span class="times-x-monogram" aria-hidden="true">𝕏</span><div><h2 id="times-social-title">Novinky z X</h2><p>@404TIMES · Redakční kanál</p></div></div>
+          <a class="times-x-open" href="https://x.com/404TIMES" target="_blank" rel="noopener noreferrer">Otevřít profil ↗</a>
+        </div>
+        <div class="times-x-feed">
+          <a class="twitter-timeline"
+            data-theme="dark"
+            data-chrome="noheader nofooter noborders transparent"
+            data-tweet-limit="5"
+            data-height="620"
+            href="https://x.com/404TIMES">Příspěvky redakce @404TIMES na X</a>
+        </div>
+        <p class="times-x-hint">Příspěvky načítá přímo síť X. Pokud je blokuje prohlížeč nebo X, otevřete profil pomocí odkazu výše.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="shell times-archive" aria-labelledby="times-archive-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">03 / Starší čísla novin</p><h2 id="times-archive-title">Archiv vydání</h2></div>
+      <span class="issue-label">{archivedIssues.length} archivovaných čísel</span>
+    </div>
+    <div class="times-archive-tools">
+      <div class="times-archive-intro">Vyhledejte vydání podle roku a měsíce. Do archivu ukládáme pouze skutečně publikovaná čísla.</div>
+      <div class="times-archive-filters">
+        <label for="times-filter-year">Rok
+          <select id="times-filter-year">
+            <option value="all">Všechny roky</option>
+            {availableYears.map((year) => <option value={year}>{year}</option>)}
+          </select>
+        </label>
+        <label for="times-filter-month">Měsíc
+          <select id="times-filter-month">
+            <option value="all">Všechny měsíce</option>
+            {months.map((month, i) => <option value={String(i+1).padStart(2,'0')}>{month}</option>)}
+          </select>
+        </label>
       </div>
     </div>
-    <div class="times-banner"><p><strong>Máte informaci pro redakci?</strong> Napište na <a href="mailto:404times@pekarna404.cz" style="color:#e8a878;text-decoration:underline">404times@pekarna404.cz</a>. Agent 404 pravost informací nepotvrzuje ani nevyvrací.</p></div>
-  </section>
-  <section class="shell content-section" aria-labelledby="rubrics-heading">
-    <div class="section-heading"><div><p class="eyebrow">Oddělení redakce</p><h2 id="rubrics-heading">Rubriky 404 TIMES</h2></div></div>
-    <div class="times-sections">
-      <div class="times-section"><h3>Historie</h3><p>Archivní nálezy a dokumenty z různých období.</p></div>
-      <div class="times-section"><h3>Rozhovory</h3><p>Rozhovory s osobnostmi, včetně údajného Agenta 404.</p></div>
-      <div class="times-section"><h3>Recenze</h3><p>Recenze výrobků, her, kultury i laboratorního provozu.</p></div>
-      <div class="times-section"><h3>Investigace</h3><p>Pátrání po otázkách, které vedení odmítá komentovat.</p></div>
-      <div class="times-section"><h3>Laboratorní zprávy</h3><p>Skutečné události a výsledky experimentů Pekárny 404.</p></div>
-      <div class="times-section"><h3>Stanoviska</h3><p>Vyjádření vedení a případná stanoviska ke stanoviskům.</p></div>
+    <div class="times-archive-grid" id="times-archive-grid">
+      {archivedIssues.map((issue) => <a class="times-archive-card" href={issue.href} data-issue-year={issue.published.slice(0,4)} data-issue-month={issue.published.slice(5,7)}>
+        {issue.cover && <img src={issue.cover} alt={`Titulní strana čísla ${issue.number}`} loading="lazy" />}
+        <p class="eyebrow">404 TIMES / {issue.number}</p>
+        <h3>{issue.title}</h3>
+        <p>{issue.summary}</p>
+        <span class="times-archive-date"><time datetime={issue.published}>{new Date(issue.published+'T12:00:00').toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'})}</time> · Otevřít vydání ↗</span>
+      </a>)}
     </div>
-    <p class="issue-placeholder">Archiv číslovaných vydání otevřeme s prvními připravenými titulními stranami. Dosud nevydaná čísla nevystavujeme jako hotové články.</p>
+    <div class="times-archive-empty" id="times-archive-empty" role="status">
+      <span aria-hidden="true">⌁</span>
+      <h3>{archivedIssues.length ? 'Žádná vydání pro zvolené období' : 'Archiv čeká na první uložené vydání'}</h3>
+      <p>{archivedIssues.length ? 'Vyzkoušejte jiné období nebo vraťte filtr na všechny roky.' : 'Až redakce zveřejní další samostatné číslo, najdete ho zde. Historická vydání si nevymýšlíme.'}</p>
+    </div>
   </section>
+
+  <section class="shell times-lower" aria-label="Další zprávy redakce">
+    <div class="times-banner"><p><strong>Máte informaci pro redakci?</strong> Napište na <a href="mailto:404times@pekarna404.cz">404times@pekarna404.cz</a>. Agent 404 pravost informací nepotvrzuje ani nevyvrací.</p></div>
+    <details class="times-rubrics"><summary>Rubriky redakce <span>Historie · Rozhovory · Recenze · Investigace a další</span></summary>
+      <div class="times-sections">
+        <div class="times-section"><h3>Historie</h3><p>Archivní nálezy a dokumenty z různých období.</p></div>
+        <div class="times-section"><h3>Rozhovory</h3><p>Rozhovory s osobnostmi, včetně údajného Agenta 404.</p></div>
+        <div class="times-section"><h3>Recenze</h3><p>Recenze výrobků, her, kultury i laboratorního provozu.</p></div>
+        <div class="times-section"><h3>Investigace</h3><p>Pátrání po otázkách, které vedení odmítá komentovat.</p></div>
+        <div class="times-section"><h3>Laboratorní zprávy</h3><p>Skutečné události a výsledky experimentů Pekárny 404.</p></div>
+        <div class="times-section"><h3>Stanoviska</h3><p>Vyjádření vedení a případná stanoviska ke stanoviskům.</p></div>
+      </div>
+    </details>
+  </section>
+
+  <script is:inline>
+    // X může být blokované rozšířeními nebo samotnou sítí.
+    // Vždy je k dispozici přímý odkaz na profil.
+    (function () {
+      const script = document.createElement('script');
+      script.src = 'https://platform.twitter.com/widgets.js';
+      script.async = true;
+      script.charset = 'utf-8';
+      document.head.appendChild(script);
+    })();
+  </script>
+  <script>
+    const yearSelect = document.querySelector<HTMLSelectElement>('#times-filter-year');
+    const monthSelect = document.querySelector<HTMLSelectElement>('#times-filter-month');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.times-archive-card'));
+    const empty = document.querySelector<HTMLElement>('#times-archive-empty');
+    const filterIssues = () => {
+      const year = yearSelect?.value ?? 'all';
+      const month = monthSelect?.value ?? 'all';
+      let visible = 0;
+      for (const card of cards) {
+        const match = (year === 'all' || card.dataset.issueYear === year) && (month === 'all' || card.dataset.issueMonth === month);
+        card.hidden = !match;
+        if (match) visible++;
+      }
+      if (empty) empty.hidden = visible > 0;
+      if (empty && cards.length) {
+        const title = empty.querySelector('h3');
+        const info = empty.querySelector('p');
+        if (title) title.textContent = 'Žádná vydání pro zvolené období';
+        if (info) info.textContent = 'Vyzkoušejte jiný rok či měsíc nebo vraťte filtry na všechna období.';
+      }
+    };
+    yearSelect?.addEventListener('change',filterIssues);
+    monthSelect?.addEventListener('change',filterIssues);
+    filterIssues();
+  </script>
 </Layout>
