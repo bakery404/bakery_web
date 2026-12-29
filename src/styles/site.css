@@ -225,3 +225,18 @@
 .exp-gallery-version-head h3{margin:0;color:#f0d7bc;font-size:1.22rem}
 .exp-gallery-version-head span{font-size:.74rem;letter-spacing:.03em;color:#bb987d}
 @media(max-width:410px){.exp-gallery-version-head{align-items:flex-start;flex-direction:column;gap:5px}}
+
+
+/* Compact photo documentation: one large gallery cover per baked version. */
+.exp-album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.exp-album{background:linear-gradient(145deg,#352118,#241611);border:1px solid #795039;padding:16px;min-width:0}
+.exp-album .exp-gallery-version-head{margin-bottom:13px}
+.exp-album-media{position:relative}
+.exp-album-cover{position:relative;display:block;overflow:hidden;background:#1c120d;cursor:zoom-in}
+.exp-album-cover img{display:block;width:100%;height:295px;object-fit:cover;transition:transform .18s ease}
+.exp-album-cover:hover img{transform:scale(1.035)}
+.exp-album-open{position:absolute;inset:auto 0 0;padding:24px 16px 13px;background:linear-gradient(transparent,#120907ec);font-weight:700;font-size:.81rem;color:#ffe1bc}
+.exp-album-cover:focus-visible{outline:2px solid #e8a267;outline-offset:3px}
+.exp-album-media>a[hidden]{display:none}
+@media(max-width:720px){.exp-album-grid{grid-template-columns:1fr;gap:15px}.exp-album{padding:12px}.exp-album-cover img{height:clamp(235px,58vw,350px)}}
+@media(prefers-reduced-motion:reduce){.exp-album-cover img{transition:none}}
