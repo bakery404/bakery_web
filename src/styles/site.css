@@ -350,3 +350,60 @@
 
 /* Subtle per-product notice instead of the large header warning. */
 .shop-card-availability{display:block;color:#b79a83;font-size:.67rem;line-height:1.55;margin-top:12px}
+
+
+/* 404 TIMES — newsroom front page: current edition / X / dated archive */
+.times-page-intro{padding-bottom:32px}
+.times-front{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:22px;align-items:stretch}
+.times-current,.times-social{min-width:0;display:flex;flex-direction:column}
+.times-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;margin-bottom:12px;border-bottom:1px solid #79503a}
+.times-panel-heading .eyebrow{margin:0}
+.times-panel-status{font-size:.64rem;letter-spacing:.11em;color:#d4ae8a;white-space:nowrap}
+.times-front-paper{flex:1;padding:clamp(20px,3vw,34px);background:#ead9bb;display:flex;flex-direction:column;box-shadow:none}
+.times-front-paper .paper-headline{font-size:clamp(1.45rem,2.4vw,2.1rem)}
+.times-front-paper .paper-copy{font-size:.94rem}
+.times-front-paper .paper-masthead-logo{width:100%;height:auto;max-height:160px;object-fit:contain}
+.times-front-paper .paper-masthead-fallback{font-family:Georgia,serif;font-size:2rem;color:#432a1e}
+.times-paper-link{text-decoration:underline;text-underline-offset:3px;color:#7c452d}
+.times-print-sign{display:block;color:#80583e;border-top:1px solid #aa8866;padding-top:13px;font-size:.66rem;letter-spacing:.11em;margin-top:auto}
+.times-x-panel{min-height:525px;border:1px solid #795039;background:linear-gradient(140deg,#2c1e19,#160f0c);padding:19px;display:flex;flex-direction:column;gap:13px;flex:1}
+.times-x-header{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.times-x-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.times-x-identity h2{font-size:1.15rem;margin:0 0 2px;color:#f1d8c0}
+.times-x-identity p{font-size:.75rem;color:#bb9b83;margin:0}
+.times-x-monogram{height:39px;width:39px;display:grid;place-items:center;flex-shrink:0;border:1px solid #977358;font-size:1.2rem;background:#1a110e}
+.times-x-open{font-size:.73rem;color:#eabb91;white-space:nowrap}
+.times-x-open:hover{text-decoration:underline}
+.times-x-feed{flex:1;min-height:400px;border-top:1px solid #674632;padding-top:10px;overflow:hidden}
+.times-x-feed .twitter-timeline{display:block;color:#d8aa85;font-size:.81rem;padding:13px 0}
+.times-x-feed iframe{max-width:100%!important}
+.times-x-hint{margin:0;color:#a78d7a;font-size:.7rem;line-height:1.6}
+.times-archive{margin-top:72px;padding-bottom:38px}
+.times-archive-tools{display:flex;justify-content:space-between;align-items:end;gap:25px;margin:12px 0 23px}
+.times-archive-intro{max-width:540px;color:#c7ae9a;font-size:.9rem;line-height:1.7}
+.times-archive-filters{display:flex;gap:13px;flex-wrap:wrap}
+.times-archive-filters label{display:grid;gap:8px;color:#d5b296;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.times-archive-filters select{min-width:170px;padding:12px 13px;border:1px solid #966242;border-radius:4px;background:#2c1b15;color:#f4dfc8;font:inherit;font-weight:500;cursor:pointer}
+.times-archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.times-archive-card{padding:21px;border:1px solid #87563a;background:#322117;display:flex;flex-direction:column;min-width:0}
+.times-archive-card[hidden]{display:none}
+.times-archive-card:hover{border-color:#d6a077}
+.times-archive-card img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:16px}
+.times-archive-card h3{font-size:1.1rem;margin:0 0 12px}
+.times-archive-card>p:not(.eyebrow){color:#cdb4a0;font-size:.83rem}
+.times-archive-date{margin-top:auto;font-size:.72rem;color:#e3b187}
+.times-archive-empty{padding:48px 25px;border:1px dashed #86553b;background:linear-gradient(115deg,#291b15,#20140f);text-align:center}
+.times-archive-empty[hidden]{display:none}
+.times-archive-empty>span{display:block;font-size:2.4rem;color:#bf895d}
+.times-archive-empty h3{font-size:1.25rem;color:#e9ceb5;margin:12px 0}
+.times-archive-empty p{max-width:520px;margin:0 auto;color:#bba18d;font-size:.86rem}
+.times-lower{padding-bottom:85px}
+.times-lower .times-banner{margin-top:0}
+.times-lower .times-banner a{color:#e8a878;text-decoration:underline}
+.times-rubrics{margin-top:24px;border-top:1px solid #71503b;padding:15px 0}
+.times-rubrics summary{cursor:pointer;font-family:'Libre Baskerville',Georgia,serif;font-size:1.1rem;color:#ebc8a9}
+.times-rubrics summary span{font-family:'DM Sans',system-ui,sans-serif;font-size:.76rem;color:#ae917c;margin-left:12px}
+.times-rubrics .times-sections{margin-bottom:0}
+@media(max-width:980px){.times-front{grid-template-columns:1fr}.times-x-panel{min-height:320px}.times-archive-tools{align-items:start;flex-direction:column}.times-x-feed{min-height:330px}}
+@media(max-width:720px){.times-archive{margin-top:45px}.times-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.times-archive-filters{width:100%}.times-archive-filters label{flex:1;min-width:130px}.times-archive-filters select{min-width:0;width:100%}.times-rubrics summary span{display:block;margin:8px 0 0}.times-x-header{flex-wrap:wrap}}
+@media(max-width:480px){.times-archive-grid{grid-template-columns:1fr}.times-front-paper{padding:17px}.times-x-panel{padding:14px}}
