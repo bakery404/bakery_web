@@ -29,14 +29,15 @@ const albumPhotos = album?.photos ?? [];
         {product.category !== 'cake' && <p class="shop-media-note">{product.choices ? 'Všechny čtyři fotografie jsou ilustrační. Ukazují kombinace barev krabičky a hrnku nebo receptáře, nikoli každou verzi koláče. Vaše volby se zobrazují v konfigurátoru.' : 'Grafické vizualizace produktů; skutečné provedení zatím nepotvrzeno.'}</p>}
       </div>
       <div class="shop-detail-copy">
-        <p class="eyebrow">{categoryLabels[product.category]} · {product.latest ? `Poslední upečená verze ${product.latest}` : 'První kolekce'}</p>
+        <p class="eyebrow">{categoryLabels[product.category]} · {product.latest ? `½ koláče · poslední upečená verze ${product.latest}` : 'První kolekce'}</p>
         <h1>{product.name}</h1>
         <p class="shop-detail-lead">{product.intro}</p>
         <p>{product.description}</p>
         <div class="shop-price-panel">
-          <span class="shop-muted">Symbolická katalogová cena</span>
+          <span class="shop-muted">{product.category === 'cake' ? 'Symbolická cena za ½ koláče' : 'Symbolická katalogová cena'}</span>
           <strong>{product.code} Kč</strong>
           <p>HTTP {product.code} — {product.status}. {product.codeExplanation}</p>
+          {product.category === 'cake' && <p>Standardní porce: ½ koláče (orientačně 250 g, nikoliv garantovaná hmotnost po upečení).</p>}
         </div>
         {product.slug === 'hrnek-404' && <fieldset class="shop-options" data-mug-options>
           <legend>Barevné provedení</legend>
@@ -51,7 +52,7 @@ const albumPhotos = album?.photos ?? [];
           <select id="gift-box"><option value="light">Světlá · pergamenová</option><option value="dark">Tmavá · #392117</option></select>
           <label for="gift-cake">2. Vybrat koláč</label>
           <select id="gift-cake">{shopCakes.map((cake) => <option value={cake.slug} data-latest={cake.latest}>{cake.name} · {cake.latest}</option>)}</select>
-          <p class="shop-selection-note">Používáme vždy poslední upečenou verzi vybraného koláče.</p>
+          <p class="shop-selection-note">Součástí setu je ½ koláče v poslední upečené verzi (orientačně 250 g).</p>
           <label for="gift-addon">3. Vybrat doplněk</label>
           <select id="gift-addon"><option value="hrnek">Hrnek Pekárna 404</option><option value="receptar">Laboratorní receptář 404</option></select>
           <div id="gift-color-wrap"><label for="gift-color">4. Barva hrnku</label><select id="gift-color"><option value="tmavý #392117">Tmavá · #392117</option><option value="pergamenový #EBD3AA">Pergamenová · #EBD3AA</option></select></div>
@@ -105,7 +106,7 @@ const albumPhotos = album?.photos ?? [];
           ? (darkBox ? '/shop/gift-set/dark-mug.jpeg' : '/shop/gift-set/light_mug.jpeg')
           : (darkBox ? '/shop/gift-set/dark_notebook.jpeg' : '/shop/gift-set/light_notebook.jpeg');
         updateFeature(src, `Dárkový set Pekárny 404 – ${darkBox ? 'tmavá' : 'světlá'} krabička, ${addon}. Koláč na fotografii je ilustrační.`);
-        summary.textContent = `${darkBox ? 'Tmavá' : 'Světlá'} krabička · ${cake} + ${addon}`;
+        summary.textContent = `${darkBox ? 'Tmavá' : 'Světlá'} krabička · ½ koláče ${cake} + ${addon}`;
       };
       [boxInput, cakeInput, addonInput, colorInput].forEach((input) => input.addEventListener('change', renderGift));
       renderGift();
