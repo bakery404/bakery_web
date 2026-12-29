@@ -347,3 +347,6 @@
 .shop-detail-media:has(.shop-visual-label) .shop-detail-thumbs a{aspect-ratio:4/3}
 .shop-detail-media:has(.shop-visual-label) .shop-detail-thumbs img{object-fit:cover}
 .shop-detail-media:has(.shop-visual-label) .shop-detail-thumbs a:focus-visible{outline:2px solid #e8a267;outline-offset:3px}
+
+/* Subtle per-product notice instead of the large header warning. */
+.shop-card-availability{display:block;color:#b79a83;font-size:.67rem;line-height:1.55;margin-top:12px}
