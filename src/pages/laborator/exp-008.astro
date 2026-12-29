@@ -33,14 +33,20 @@ const ingredients = [
     </div>
 
     <section class="exp-detail-section" aria-labelledby="gallery-title">
-      <div class="exp-detail-section-head"><p class="eyebrow">Záznam pečení</p><h2 id="gallery-title">Fotodokumentace</h2><p>Čtyři skutečné fotografie z prvního pokusu, seřazené podle průběhu experimentu.</p></div>
-      <div class="exp-photo-grid">
-        {photos.map((photo, i) => <figure class="exp-photo">
-          <a href={base + photo.file} data-photo-lightbox aria-label={`Zobrazit fotografii: ${photo.title}`}>
-            <img src={base + photo.file} alt={`EXP-008 v1.0 — ${photo.title}`} loading="lazy" />
-          </a>
-          <figcaption><span class="exp-photo-number">{String(i + 1).padStart(2, '0')}</span><div><strong>{photo.title}</strong><p>{photo.note}</p></div></figcaption>
-        </figure>)}
+      <div class="exp-detail-section-head"><p class="eyebrow">Záznam pečení</p><h2 id="gallery-title">Fotodokumentace</h2><p>Čtyři skutečné fotografie prvního pokusu. Kliknutím na velký náhled otevřeš galerii verze 1.0.</p></div>
+      <div class="exp-album-grid">
+        <div class="exp-album">
+          <div class="exp-gallery-version-head"><h3>Verze 1.0</h3><span>{photos.length} fotografie</span></div>
+          <div class="exp-album-media">
+            <a class="exp-album-cover" href={base + 'product.webp'} data-photo-lightbox data-photo-gallery="EXP-008-v1.0" data-photo-alt="EXP-008 v1.0 — Hotový prototyp" aria-label="Prohlédnout všechny fotografie EXP-008 v1.0">
+              <img src={base + 'product.webp'} alt="EXP-008 v1.0 — Hotový prototyp" loading="lazy" />
+              <span class="exp-album-open">Prohlédnout galerii <span aria-hidden="true">↗</span></span>
+            </a>
+            {photos.filter((photo) => photo.file !== 'product.webp').map((photo) =>
+              <a hidden href={base + photo.file} data-photo-lightbox data-photo-gallery="EXP-008-v1.0" data-photo-alt={`EXP-008 v1.0 — ${photo.title}. ${photo.note}`} tabindex="-1" aria-hidden="true"></a>
+            )}
+          </div>
+        </div>
       </div>
     </section>
 
