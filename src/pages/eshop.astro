@@ -1,34 +1,69 @@
 ---
 import Layout from '../layouts/BaseLayout.astro';
+import { shopProducts, categoryLabels } from '../data/shop';
 ---
-<Layout title="E-shop | Pekárna 404" current="/eshop" description="Experimentální katalog koláčů a firemního merche Pekárny 404. Objednávky nejsou dostupné.">
-  <section class="shell page-intro">
-    <p class="eyebrow">Obchodní oddělení / experimentální katalog</p>
+<Layout title="E-shop | Pekárna 404" current="/eshop" description="Katalog experimentálních koláčů a čtyř produktů první kolekce Pekárny 404. Prodej ani objednávky nejsou dostupné.">
+  <section class="shell page-intro shop-intro">
+    <p class="eyebrow">Obchodní oddělení / Stable Release Not Found</p>
     <h1>E-shop</h1>
-    <p>E-shop je zatím neveřejný katalog produktů Pekárny 404. Najdete zde přehled experimentálních koláčů i firemních předmětů, které doplňují svět naší laboratoře. Ceny jsou součástí stylizace a objednávkový systém zatím není spuštěn.</p>
+    <p>Koláče z naší Laboratoře a první kolekce firemních předmětů. Vážně míněný katalog experimentů, pro který zatím nebylo schváleno zprovoznění pokladny.</p>
+    <div class="shop-notice"><strong>OBJEDNÁVKY NEDOSTUPNÉ</strong><span>Jde o neprodejní katalog. Ceny jsou stylizované HTTP kódy, košík i platby jsou neaktivní.</span></div>
   </section>
-  <section class="shell content-section" aria-labelledby="products-heading" style="padding-top:10px">
-    <div class="section-heading"><div><p class="eyebrow">Nabídka výrobků</p><h2 id="products-heading">Katalog</h2></div><span class="issue-label">OBJEDNÁVKY NEDOSTUPNÉ</span></div>
-    <div class="shop-categories">
-      <div class="shop-category">
-        <p class="card-number">01 / ODDĚLENÍ</p><h2>Koláče</h2>
-        <p>Výsledky experimentování v podobě pomyslného katalogu. Skutečné receptury najdete v Laboratoři.</p>
-        <div class="shop-items">
-          <div class="shop-product"><div><strong>Čokoládovo-borůvkový</strong><span class="shop-code">404 — Not Found</span></div><span class="shop-price">404 Kč</span></div>
-          <div class="shop-product"><div><strong>Honey Lemon</strong><span class="shop-code">503 — Service Unavailable</span></div><span class="shop-price">503 Kč</span></div>
-          <div class="shop-product"><div><strong>Banánovo-arašídový</strong><span class="shop-code">409 — Conflict</span></div><span class="shop-price">409 Kč</span></div>
-        </div>
-      </div>
-      <div class="shop-category">
-        <p class="card-number">02 / ODDĚLENÍ</p><h2>Merch</h2>
-        <p>Firemní předměty, které by měl mít každý správně vedený výzkumný ústav. Nebo alespoň jeho imaginární zaměstnanci.</p>
-        <div class="shop-items">
-          <div class="shop-product"><div><strong>Laboratorní hrnek</strong><span class="shop-code">418 — I'm a Teapot</span></div><span class="shop-price">418 Kč</span></div>
-          <div class="shop-product"><div><strong>Výzkumný deník</strong><span class="shop-code">403 — Forbidden</span></div><span class="shop-price">403 Kč</span></div>
-          <div class="shop-product"><div><strong>Tričko Pekárna 404</strong><span class="shop-code">500 — Internal Server Error</span></div><span class="shop-price">500 Kč</span></div>
-        </div>
-      </div>
+  <section class="shell shop-catalog" aria-labelledby="shop-heading">
+    <div class="section-heading">
+      <div><p class="eyebrow">Katalog produktů</p><h2 id="shop-heading">Prohlédnout nabídku</h2></div>
+      <span class="shop-counter" aria-live="polite" id="shop-visible-count">{shopProducts.length} položek</span>
     </div>
-    <p class="shop-disclaimer"><strong>Upozornění:</strong> Tento e-shop je součástí experimentální prezentace Pekárny 404. Produkty zde nejsou nabízeny k prodeji, ceny jsou fiktivní a objednávky ani platby nejsou umožněny.</p>
+    <div class="shop-toolbar">
+      <div class="shop-filters" role="group" aria-label="Filtrovat produkty">
+        <button class="shop-filter active" type="button" data-shop-filter="all" aria-pressed="true">Vše</button>
+        <button class="shop-filter" type="button" data-shop-filter="cake" aria-pressed="false">Koláče</button>
+        <button class="shop-filter" type="button" data-shop-filter="merch" aria-pressed="false">Merch</button>
+        <button class="shop-filter" type="button" data-shop-filter="gift" aria-pressed="false">Dárkové předměty</button>
+      </div>
+      <div class="shop-cart-disabled" aria-label="Košík není dostupný"><span aria-hidden="true">🛒</span> Košík <span>0</span></div>
+    </div>
+    <div class="shop-card-grid">
+      {shopProducts.map((product) => <article class="shop-card" data-shop-category={product.category}>
+        <a class="shop-card-image" href={`/eshop/${product.slug}`} aria-label={`Detail produktu: ${product.name}`}>
+          {product.photo ? <img src={product.photo} loading="lazy" alt={`Fotografie poslední upečené verze: ${product.name}`} /> :
+            <div class="shop-card-concept" aria-label="Připravujeme produktové fotografie"><span class="shop-concept-mark" aria-hidden="true">{product.icon}</span><span class="shop-concept-brand">PEKÁRNA 404</span><small>PRODUKTOVÝ KONCEPT</small></div>}
+          <span class="shop-card-type">{categoryLabels[product.category]}</span>
+        </a>
+        <div class="shop-card-body">
+          <p class="shop-card-version">{product.latest ? `Poslední upečená verze ${product.latest}` : 'První kolekce · koncept'}</p>
+          <h3><a href={`/eshop/${product.slug}`}>{product.name}</a></h3>
+          <p>{product.intro}</p>
+          <div class="shop-card-bottom">
+            <div><strong class="shop-card-price">{product.code} Kč</strong><small>HTTP {product.code}</small></div>
+            <button type="button" class="shop-cart-button" disabled aria-label={`Vložit ${product.name} do košíku — košík není dostupný`} title="Košík není dostupný"><span aria-hidden="true">🛒</span></button>
+          </div>
+          <a class="shop-card-detail" href={`/eshop/${product.slug}`}>Detail produktu <span aria-hidden="true">→</span></a>
+        </div>
+      </article>)}
+    </div>
+    <p class="shop-disclaimer">Každý koláč je uveden pouze v poslední skutečně upečené verzi. Další verze a úplný vývoj najdete v Laboratoři. U merche jsou zobrazeny koncepční náhledy do doby, než doplníme skutečné produktové fotografie. Žádné zde uvedené zboží nelze objednat.</p>
   </section>
+  <script>
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-shop-filter]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-shop-category]'));
+    const count = document.querySelector<HTMLElement>('#shop-visible-count');
+    for (const filter of filters) {
+      filter.addEventListener('click', () => {
+        const chosen = filter.dataset.shopFilter;
+        for (const button of filters) {
+          const active = button === filter;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        }
+        let visible = 0;
+        for (const card of cards) {
+          const matched = chosen === 'all' || card.dataset.shopCategory === chosen;
+          card.hidden = !matched;
+          if (matched) visible++;
+        }
+        if (count) count.textContent = `${visible} ${visible === 1 ? 'položka' : visible >= 2 && visible <= 4 ? 'položky' : 'položek'}`;
+      });
+    }
+  </script>
 </Layout>
