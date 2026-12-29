@@ -25,7 +25,7 @@ export const labRecords: LabRecord[] = [
     source:'https://github.com/bakery404/bakery_lab/blob/main/experiments/chocolate-blueberry/README.md'
   },
   {
-    id:'EXP-002',title:'Honey Lemon',english:'Lemon & Honey',status:'Experimental',version:'4.0',next:'5.0 — návrh',
+    id:'EXP-002',title:'Medovo-citronový',english:'Lemon & Honey',status:'Experimental',version:'4.0',next:'5.0 — návrh',
     summary:'Citronový koláč s medem, ovesnou moukou a skyrem. Poslední doložená verze v4.0 je použitelná beta, nikoli stabilní receptura.',
     aim:'Citronová chuť bez převažující moučné chuti a s dobrou konzistencí.',
     results:['Verze 4.0 se pekla 30 minut při 145 °C, střed dosáhl 75,4 °C.','Po vychladnutí držela tvar a zlepšila se nelepivost.','Citron byl znatelný, ale slabší, než bylo cílem.'],
