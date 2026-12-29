@@ -17,12 +17,15 @@ const albumPhotos = album?.photos ?? [];
     <nav class="exp-breadcrumb" aria-label="Drobečková navigace"><a href="/eshop">← E-shop</a><span> / </span><span>{product.name}</span></nav>
     <div class="shop-detail-layout">
       <div class="shop-detail-media">
-        {product.photo ? <a href={product.photo} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} – ${product.latest}`} aria-label="Zvětšit fotografii produktu"><img class="shop-detail-primary" src={product.photo} alt={`${product.name}: poslední upečená verze ${product.latest}`} /></a> :
+        {product.photo ? <a id="shop-feature-link" href={product.photo} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} – ${product.latest ?? 'vizualizace produktu'}`} aria-label="Zvětšit fotografii produktu"><img id="shop-feature-image" class="shop-detail-primary" src={product.photo} alt={`${product.name}: ${product.latest ? 'poslední upečená verze '+product.latest : 'vizualizace produktu'}`} /></a> :
           <div class="shop-detail-concept"><span aria-hidden="true">{product.icon}</span><strong>PEKÁRNA 404</strong><small>VIZUALIZACE PRODUKTU PŘIPRAVUJEME</small></div>}
         {album && albumPhotos.length > 1 && <div class="shop-detail-thumbs">
           {albumPhotos.map((photo) => <a href={labPhotoUrl(labId!,album.version,photo.file)} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} ${album.version} – ${photo.label}`} aria-label={`Fotografie: ${photo.label}`}><img loading="lazy" src={labPhotoUrl(labId!,album.version,photo.file)} alt={`${product.name}: ${photo.label}`} /></a>)}
         </div>}
-        {!product.photo && <p class="shop-media-note">Grafický koncept existuje, ale produktové obrázky ještě nejsou nahrané do webového repozitáře. Fyzická výroba není potvrzena.</p>}
+        {product.gallery?.length && <div class="shop-detail-thumbs">
+          {product.gallery.map((photo) => <a href={photo.src} data-photo-lightbox data-photo-gallery="shop-product" data-photo-alt={`${product.name} – ${photo.label} (grafický koncept)`} aria-label={photo.label}><img loading="lazy" src={photo.src} alt={photo.label} /></a>)}
+        </div>}
+        {product.category !== 'cake' && <p class="shop-media-note">Grafické vizualizace produktů. Vybraná konfigurace dárkového setu může obsahovat jiný koláč než na ilustrační fotografii.</p>}
       </div>
       <div class="shop-detail-copy">
         <p class="eyebrow">{categoryLabels[product.category]} · {product.latest ? `Poslední upečená verze ${product.latest}` : 'První kolekce'}</p>
@@ -43,11 +46,14 @@ const albumPhotos = album?.photos ?? [];
         {product.choices && <div class="shop-customizer">
           <h2>Sestavit dárkovou sadu</h2>
           <p>Výběr je pouze ukázkový, nelze jej odeslat ani objednat.</p>
-          <label for="gift-cake">1. Vybrat koláč</label>
+          <label for="gift-box">1. Barva dárkové krabičky</label>
+          <select id="gift-box"><option value="light">Světlá · pergamenová</option><option value="dark">Tmavá · #392117</option></select>
+          <label for="gift-cake">2. Vybrat koláč</label>
           <select id="gift-cake">{shopCakes.map((cake) => <option value={cake.slug}>{cake.name} · {cake.latest}</option>)}</select>
-          <label for="gift-addon">2. Vybrat doplněk</label>
+          <label for="gift-addon">3. Vybrat doplněk</label>
           <select id="gift-addon"><option value="hrnek">Hrnek Pekárna 404</option><option value="receptar">Laboratorní receptář 404</option></select>
-          <div id="gift-color-wrap"><label for="gift-color">3. Barva hrnku</label><select id="gift-color"><option value="tmavý #392117">Tmavá · #392117</option><option value="pergamenový #EBD3AA">Pergamenová · #EBD3AA</option></select></div>
+          <div id="gift-color-wrap"><label for="gift-color">4. Barva hrnku</label><select id="gift-color"><option value="tmavý #392117">Tmavá · #392117</option><option value="pergamenový #EBD3AA">Pergamenová · #EBD3AA</option></select></div>
+          <p class="shop-media-note">Fotografie jsou pouze ukázkou variant balení s jahodovým koláčem. Vybraný druh koláče zobrazujeme v souhrnu, nikoli výměnou fotografie.</p>
           <div class="shop-gift-summary" aria-live="polite"><strong>Vaše ukázková sada</strong><p id="gift-summary"></p></div>
         </div>}
         <button type="button" class="shop-detail-cart" disabled title="Objednávky ani košík nejsou dostupné"><span aria-hidden="true">🛒</span> Vložit do košíku</button>
@@ -64,27 +70,42 @@ const albumPhotos = album?.photos ?? [];
   </article>
   <PhotoLightbox />
   <script>
+    const featureLink = document.querySelector<HTMLAnchorElement>('#shop-feature-link');
+    const featureImage = document.querySelector<HTMLImageElement>('#shop-feature-image');
+    const updateFeature = (src: string, label: string) => {
+      if (featureImage) { featureImage.src = src; featureImage.alt = label; }
+      if (featureLink) { featureLink.href = src; featureLink.dataset.photoAlt = label; }
+    };
     const mugOptions = document.querySelector<HTMLElement>('[data-mug-options]');
     if (mugOptions) {
       const note = mugOptions.querySelector<HTMLElement>('.shop-selection-note');
       mugOptions.querySelectorAll<HTMLInputElement>('input[name="mug-color"]').forEach((input) => input.addEventListener('change', () => {
-        if (input.checked && note) note.textContent = `Vybraná varianta: ${input.value} (koncept)`;
+        if (input.checked) {
+          if (note) note.textContent = `Vybraná varianta: ${input.value} (koncept)`;
+          updateFeature(input.value.startsWith('tmavá') ? '/shop/mug/dark_mug.jpeg' : '/shop/mug/light_mug.jpeg', `Hrnek Pekárna 404 – ${input.value}`);
+        }
       }));
     }
+    const boxInput = document.querySelector<HTMLSelectElement>('#gift-box');
     const cakeInput = document.querySelector<HTMLSelectElement>('#gift-cake');
     const addonInput = document.querySelector<HTMLSelectElement>('#gift-addon');
     const colorInput = document.querySelector<HTMLSelectElement>('#gift-color');
     const colorWrap = document.querySelector<HTMLElement>('#gift-color-wrap');
     const summary = document.querySelector<HTMLElement>('#gift-summary');
-    if (cakeInput && addonInput && colorInput && colorWrap && summary) {
+    if (boxInput && cakeInput && addonInput && colorInput && colorWrap && summary) {
       const renderGift = () => {
         const cake = cakeInput.selectedOptions[0]?.textContent ?? 'Vybraný koláč';
         const mug = addonInput.value === 'hrnek';
         colorWrap.hidden = !mug;
         const addon = mug ? `hrnek (${colorInput.value})` : 'Laboratorní receptář 404';
-        summary.textContent = `${cake} + ${addon}`;
+        const darkBox = boxInput.value === 'dark';
+        const src = mug
+          ? (darkBox ? '/shop/gift-set/dark-mug.jpeg' : '/shop/gift-set/light_mug.jpeg')
+          : (darkBox ? '/shop/gift-set/dark_notebook.jpeg' : '/shop/gift-set/light_notebook.jpeg');
+        updateFeature(src, `Dárkový set Pekárny 404 – ${darkBox ? 'tmavá' : 'světlá'} krabička, ${addon}. Koláč na fotografii je ilustrační.`);
+        summary.textContent = `${darkBox ? 'Tmavá' : 'Světlá'} krabička · ${cake} + ${addon}`;
       };
-      [cakeInput, addonInput, colorInput].forEach((input) => input.addEventListener('change', renderGift));
+      [boxInput, cakeInput, addonInput, colorInput].forEach((input) => input.addEventListener('change', renderGift));
       renderGift();
     }
   </script>
