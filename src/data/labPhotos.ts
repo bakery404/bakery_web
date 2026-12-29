@@ -441,3 +441,23 @@ export function labPreviewUrl(id: string): string | undefined {
   const [version, ...fileParts] = collection.preview.split('/');
   return labPhotoUrl(id, version, fileParts.join('/'));
 }
+
+
+// Obchod rozlišuje reprezentativní produktové snímky od dokumentace průběhu.
+// Dokud není produktový snímek pořízen, nepřejmenováváme dokumentační fotky na produktové.
+export function shopCakePhotos(id: string): {
+  product: {src: string; label: string}[];
+  documentary: {src: string; label: string}[];
+} {
+  const collection = labPhotos[id];
+  const album = collection?.versions.at(-1);
+  if (!collection || !album) return {product: [], documentary: []};
+  const product: {src: string; label: string}[] = [];
+  const documentary: {src: string; label: string}[] = [];
+  for (const photo of album.photos) {
+    const item = {src: labPhotoUrl(id, album.version, photo.file), label: photo.label};
+    if (photo.file.toLowerCase() === 'product.webp' || photo.label === 'Produktová fotografie') product.push(item);
+    else documentary.push(item);
+  }
+  return {product, documentary};
+}
