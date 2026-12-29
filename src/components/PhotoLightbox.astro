@@ -29,6 +29,18 @@
   let activeLinks: HTMLAnchorElement[] = links;
   let previousFocus: HTMLElement | null = null;
 
+  // Hlavní produktová fotografie se často opakuje mezi miniaturami.
+  // V jedné galerii proto každý soubor zobrazíme jen jednou.
+  // Porovnáváme úplné URL, takže funguje i při změně hlavní fotografie konfigurátorem.
+  const uniquePhotos = (items: HTMLAnchorElement[]): HTMLAnchorElement[] => {
+    const seen = new Set<string>();
+    return items.filter((item) => {
+      if (seen.has(item.href)) return false;
+      seen.add(item.href);
+      return true;
+    });
+  };
+
   if (dialog && image && caption && count && closeButton && prevButton && nextButton && nextVersionButton && activeLinks.length) {
     const showPhoto = (index: number) => {
       currentIndex = (index + activeLinks.length) % activeLinks.length;
@@ -57,9 +69,10 @@
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         const group = link.dataset.photoGallery;
-        activeLinks = group ? links.filter((item) => item.dataset.photoGallery === group) : links.filter((item) => !item.dataset.photoGallery);
+        activeLinks = uniquePhotos(group ? links.filter((item) => item.dataset.photoGallery === group) : links.filter((item) => !item.dataset.photoGallery));
         previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        showPhoto(activeLinks.indexOf(link));
+        // I druhý odkaz na tentýž obrázek otevře správný snímek.
+        showPhoto(activeLinks.findIndex((item) => item.href === link.href));
         if (!dialog.open) dialog.showModal();
         closeButton.focus();
       });
@@ -71,7 +84,7 @@
     nextVersionButton.addEventListener('click', () => {
       if (!nextGroup) return;
       const group = nextGroup;
-      const gallery = links.filter((link) => link.dataset.photoGallery === group);
+      const gallery = uniquePhotos(links.filter((link) => link.dataset.photoGallery === group));
       if (!gallery.length) return;
       activeLinks = gallery;
       showPhoto(0);
