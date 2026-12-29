@@ -47,7 +47,7 @@ const coverPhoto = labPreviewUrl(record.id);
             const preferred = album.photos.find((photo) => photo.file === (photoCollection.preview.split('/')[0] === album.version ? photoCollection.preview.split('/').slice(1).join('/') : ''));
             const cover = preferred ?? album.photos.find((photo) =>
               !/^(?:prebake|prebaked|baked_|after-|preparation)/i.test(photo.file) &&
-              !/_\\d+(?:min|_min)/i.test(photo.file)
+              !/_\d+(?:min|_min)/i.test(photo.file)
             ) ?? album.photos[0];
             return <div class="exp-album">
               <div class="exp-gallery-version-head">
