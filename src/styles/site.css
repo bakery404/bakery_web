@@ -240,3 +240,9 @@
 .exp-album-media>a[hidden]{display:none}
 @media(max-width:720px){.exp-album-grid{grid-template-columns:1fr;gap:15px}.exp-album{padding:12px}.exp-album-cover img{height:clamp(235px,58vw,350px)}}
 @media(prefers-reduced-motion:reduce){.exp-album-cover img{transition:none}}
+
+
+/* Follow the development story without leaving the photo viewer. */
+.photo-lightbox-next-version{margin:2px 0 0;padding:10px 18px;border:1px solid #c38a59;border-radius:4px;background:#603720;color:#ffe5c7;font:700 .85rem 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.photo-lightbox-next-version:hover,.photo-lightbox-next-version:focus-visible{background:#91562c;color:#fff4e8}
+.photo-lightbox-next-version[hidden]{display:none}
