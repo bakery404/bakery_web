@@ -407,3 +407,14 @@
 @media(max-width:980px){.times-front{grid-template-columns:1fr}.times-x-panel{min-height:320px}.times-archive-tools{align-items:start;flex-direction:column}.times-x-feed{min-height:330px}}
 @media(max-width:720px){.times-archive{margin-top:45px}.times-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.times-archive-filters{width:100%}.times-archive-filters label{flex:1;min-width:130px}.times-archive-filters select{min-width:0;width:100%}.times-rubrics summary span{display:block;margin:8px 0 0}.times-x-header{flex-wrap:wrap}}
 @media(max-width:480px){.times-archive-grid{grid-template-columns:1fr}.times-front-paper{padding:17px}.times-x-panel{padding:14px}}
+
+/* Koláče v E-shopu: produktové snímky oddělené od fotodokumentace experimentu. */
+.shop-cake-photo-sections{margin-top:19px;border-top:1px solid #795034;padding-top:16px}
+.shop-photo-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.shop-photo-heading strong{font-size:.87rem;color:#f1ceab}
+.shop-photo-heading span{font-size:.7rem;color:#bba18c}
+.shop-cake-photo-sections .shop-detail-thumbs{margin-top:10px}
+.shop-documentary{margin-top:20px;border-top:1px solid #6b4732;padding-top:14px}
+.shop-documentary summary{color:#e2b389;font-size:.85rem;font-weight:700;cursor:pointer}
+.shop-documentary summary span{color:#b49a86;font-size:.72rem;font-weight:400}
+.shop-photo-kind{position:absolute;bottom:11px;left:11px;background:#1f110ce8;border:1px solid #bd8a5c;color:#f3d9b8;padding:5px 9px;font-size:.62rem;letter-spacing:.04em}
