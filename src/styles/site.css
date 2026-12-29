@@ -215,3 +215,13 @@
 .photo-lightbox-next{right:10px}
 .photo-lightbox-count{font-size:.76rem;letter-spacing:.1em;color:#dab38d;margin:0;text-align:center}
 @media(max-width:720px){.photo-lightbox-nav{width:37px;height:49px;font-size:2rem}.photo-lightbox-prev{left:3px}.photo-lightbox-next{right:3px}}
+
+
+/* Historical photo albums grouped by actually baked version. */
+.exp-gallery-intro{font-size:.87rem;color:#baa18f;line-height:1.75;max-width:780px;margin:6px 0 30px}
+.exp-version-gallery{margin:0 0 40px}
+.exp-version-gallery:last-child{margin-bottom:0}
+.exp-gallery-version-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid #795039;padding:0 0 12px;margin:0 0 17px}
+.exp-gallery-version-head h3{margin:0;color:#f0d7bc;font-size:1.22rem}
+.exp-gallery-version-head span{font-size:.74rem;letter-spacing:.03em;color:#bb987d}
+@media(max-width:410px){.exp-gallery-version-head{align-items:flex-start;flex-direction:column;gap:5px}}
