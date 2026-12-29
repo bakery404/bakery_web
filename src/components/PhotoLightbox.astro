@@ -55,7 +55,11 @@
 
       const group = link.dataset.photoGallery;
       const groupIndex = group ? groups.indexOf(group) : -1;
-      nextGroup = groupIndex >= 0 && groupIndex < groups.length - 1 ? groups[groupIndex + 1] : null;
+      // Přechod mezi verzemi patří pouze laboratorním galeriím označeným v1.0, v2.0 atd.
+      // Produktové a dokumentární galerie E-shopu jsou nezávislé.
+      const versionedGroup = !!group && /v\d+\.\d+$/.test(group);
+      nextGroup = versionedGroup && groupIndex >= 0 && groupIndex < groups.length - 1 && /v\d+\.\d+$/.test(groups[groupIndex + 1])
+        ? groups[groupIndex + 1] : null;
       const lastPhoto = currentIndex === activeLinks.length - 1;
       nextVersionButton.hidden = !lastPhoto || !nextGroup;
       if (nextGroup && lastPhoto) {
