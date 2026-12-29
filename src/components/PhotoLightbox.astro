@@ -47,7 +47,7 @@
       const lastPhoto = currentIndex === activeLinks.length - 1;
       nextVersionButton.hidden = !lastPhoto || !nextGroup;
       if (nextGroup && lastPhoto) {
-        const version = nextGroup.match(/v(\\d+\\.\\d+)$/)?.[1];
+        const version = nextGroup.match(/v(\d+\.\d+)$/)?.[1];
         nextVersionButton.textContent = version ? `Přejít na verzi ${version} →` : 'Přejít na další verzi →';
       }
     };
